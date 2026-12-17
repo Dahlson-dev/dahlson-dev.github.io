@@ -1,0 +1,138 @@
+{
+  "home": {
+    "heroSummaryTitle": "Opto-Electronics, Ultrasonic Sensors & Custom Semiconductor Solutions",
+    "heroSummaryText": "Dahlson supplies standard and customized optical sensors, LEDs, photodetectors, ultrasonic air-bubble sensors, sensor modules, and laser headers for medical, industrial automation, office automation (OA), automotive, and consumer markets.",
+    "businessHighlights": [
+      {
+        "id": "cds",
+        "title": "Customizing",
+        "link": "business.html?page=cds",
+        "description": "We provide one-stop customizing services with our sensor technology and application experience — from chip level to packaging, PCB artwork, sample build, and modularization.",
+        "image": "img/customizing.jpg",
+        "alt": "Dahlson Custom Design and Sensor Modularization Service"
+      },
+      {
+        "id": "oem",
+        "title": "OEM Business",
+        "link": "business.html?page=oem",
+        "description": "We support a wide range of open-tool packages including lead frame, COB, metal can, and plastic packages with ISO 9001, ISO 14001, and IATF/TS 16949 certified manufacturing partners.",
+        "image": "img/oembusiness.jpg",
+        "alt": "Dahlson OEM Semiconductor Packaging and Testing Business"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What products does Dahlson manufacture and supply?",
+        "answer": "Dahlson supplies opto-electronic and ultrasonic sensing components including LEDs (Plastic, Metal Can, SpO2 multi-emitters, High Power RGB projector LEDs, COB), Photodetectors (Photo IC, Ambient Light Sensors, Metal Can Photodiodes, Phototransistors), Optical Sensors (Photo Micro Sensors, Transmissive/Reflective/Separate Interrupters, PSD distance sensors, Light Curtains), Ultrasonic Air-Bubble Sensors, Custom Sensor Modules, and Engineered Laser Headers."
+      },
+      {
+        "question": "Does Dahlson offer drop-in replacements for Omron EE-SX, Panasonic PM, or Honeywell HOA optical sensors?",
+        "answer": "Yes. Dahlson OMP-A500/A600/A610 series photo-microsensors are designed as replacements for Panasonic PM-24/44/54 series and Omron EE-SX670/470/950 series. Dahlson DST153-51LA replaces Honeywell HOA880/HOA890 series, and OGT-205T replaces Honeywell HOA0825 series. See the Part Cross-Reference Guide on our Product page."
+      },
+      {
+        "question": "Can Dahlson customize optical or ultrasonic sensors for medical and industrial applications?",
+        "answer": "Yes. Dahlson provides one-stop Custom Design Service (CDS) and Sensor Solution Providing (SSP), covering narrow wavelength LED sorting, filtered photodetectors, ultrasonic infusion-pump air-bubble detection, circuit design, PCB artwork, LabVIEW evaluation, failure analysis (SAT, high-scope, electrical parameter analysis), and reliability testing."
+      },
+      {
+        "question": "How can I request samples, datasheets, or a quotation from Dahlson?",
+        "answer": "Contact Dahlson directly by email at sales@dahlson.co.kr or by phone at +82-63-452-5357, or submit an inquiry on our Contact Us page. Our office is located at Jeonju Innovation Startup Hub, Jeonju-si, Republic of Korea."
+      }
+    ]
+  },
+  "about": {
+    "title": "About Us",
+    "whoWeAreHeading": "WHO WE ARE",
+    "whoWeAre": [
+      "Dahlson was founded to meet diverse customer engineering needs and solve complex technical sensing challenges. We supply opto-electronic and ultrasonic sensors backed by deep application engineering support — understanding not only individual semiconductor components, but also how they perform inside customer systems.",
+      "We work with customers worldwide across Medical, Industrial Automation, Office Automation (OA), Automotive, and Consumer Electronics markets."
+    ],
+    "capabilities": [
+      "Opto-electronic components (LEDs, Photodiodes, Phototransistors, Photo ICs, Optical Interrupters)",
+      "Semiconductor fabrication service (Bi-polar Fab & CMOS chip design support)",
+      "Customizing service (sensor modularization, narrow-wavelength sorted LEDs, optical-filtered detectors)",
+      "Ultrasonic sensing solutions (liquid flow and medical infusion-pump air-bubble detection)",
+      "OEM business (semiconductor packaging in Lead Frame, COB, Metal Can, Plastic packages & testing)",
+      "Failure analysis capability (SAT, High-scope inspection, Electrical parameter analyzer)",
+      "Reliability test service"
+    ],
+    "mission": [
+      "Fulfill customer needs with reliable sensor products, wide sourcing capabilities, and practical application engineering experience.",
+      "Focus on engineering service, responsive technical support, competitive pricing, and service excellence.",
+      "Serve as a long-term trusted supplier built on strong partnerships, accountability, and stable supply."
+    ],
+    "industries": [
+      "Medical Devices",
+      "Industrial Automation",
+      "Office Automation (OA)",
+      "Automotive",
+      "Consumer Electronics"
+    ],
+    "missionImage": "img/about_.png",
+    "missionImageAlt": "Dahlson Mission and Engineering Support"
+  },
+  "business": {
+    "title": "Business",
+    "services": [
+      {
+        "id": "cds",
+        "title": "Custom Design Service",
+        "summary": "One-stop custom sensor module development from circuit design and PCB artwork to prototyping and evaluation.",
+        "description": "As customers increasingly require tailored sensing solutions, our Custom Design Service supports full module realization. Even after selecting the right optical or ultrasonic components, developing a production-ready module can be time-consuming. Dahlson provides one-stop circuit design, PCB artwork, sample build, and performance evaluation.",
+        "images": [
+          {
+            "src": "img/business/cds_1.jpg",
+            "alt": "Dahlson Custom Design Service - Circuit and Module Development"
+          },
+          {
+            "src": "img/business/cds_2.jpg",
+            "alt": "Dahlson Custom Design Service - Prototype and Evaluation"
+          }
+        ]
+      },
+      {
+        "id": "ssp",
+        "title": "Sensor Solution Providing",
+        "summary": "Application engineering, LabVIEW data acquisition, component selection, and mass-production setup.",
+        "description": "Our role is to help customers select and validate the right sensing technology quickly. Using simulation and working data acquisition through LabVIEW, our experienced engineers guide customers to the optimal parts, manufacturing process, and mass-production setup.",
+        "images": [
+          {
+            "src": "img/business/ssp_1.jpg",
+            "alt": "Dahlson Sensor Solution Providing and LabVIEW Evaluation"
+          }
+        ]
+      },
+      {
+        "id": "oem",
+        "title": "OEM Business",
+        "summary": "Open-tool semiconductor packaging, wafer fabrication, testing, and packing with ISO/IATF certified partners.",
+        "description": "Customers can design directly with our open-tool packages (lead frame, COB, metal can, and plastic packages). We provide fabrication, semiconductor packaging, electrical/optical testing, and tape-and-reel packing together with strategic manufacturing partners certified in ISO 9001, ISO 14001, and TS/IATF 16949.",
+        "images": [
+          {
+            "src": "img/business/oem_1.JPG",
+            "alt": "Dahlson OEM Business - Open-Tool Semiconductor Packages 1"
+          },
+          {
+            "src": "img/business/oem_2.JPG",
+            "alt": "Dahlson OEM Business - Open-Tool Semiconductor Packages 2"
+          },
+          {
+            "src": "img/business/oem_3.JPG",
+            "alt": "Dahlson OEM Business - Open-Tool Semiconductor Packages 3"
+          }
+        ]
+      },
+      {
+        "id": "dar",
+        "title": "Distribution And Representatives",
+        "summary": "Global and Korean market distribution and technical representation for opto-electronic and ultrasonic solutions.",
+        "description": "We welcome new manufacturing sources and technology partners seeking expansion into the Korean and global markets. With established customers across industrial, medical, automotive, and OA applications, Dahlson provides technical representation and dedicated application engineering support.",
+        "images": []
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact Us",
+    "heading": "LEAVE A COMMENT",
+    "intro": "For product inquiries, cross-reference requests, datasheets, samples, or custom OEM/module consultations, send us a message or email sales@dahlson.co.kr directly. Our engineering sales team will respond promptly."
+  }
+}

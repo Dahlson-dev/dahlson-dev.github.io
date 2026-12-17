@@ -1,0 +1,444 @@
+/* Dahlson AI-Search & Static UX Enhancements */
+
+.hero-summary {
+  background: linear-gradient(135deg, #faf7fb 0%, #ffffff 100%);
+  border-top: 1px solid #ece3ef;
+  border-bottom: 1px solid #ece3ef;
+  padding: 28px 0;
+  margin-bottom: 10px;
+}
+.hero-summary h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c1e33;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+}
+.hero-summary p {
+  font-size: 14.5px;
+  color: #4a4a4a;
+  margin: 0;
+  line-height: 1.65;
+  max-width: 960px;
+}
+
+.mainHeader h1.title {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Product cards on home */
+.mainBox .pBox {
+  margin-bottom: 32px;
+}
+.mainBox .imgBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid #efefef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mainBox .imgBox img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 156px;
+  object-fit: contain;
+}
+.mainBox .pBox .title a {
+  color: #2c1e33;
+}
+.mainBox .pBox .title a:hover {
+  color: #7e308e;
+}
+.pBox-sublinks {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pBox-sublinks a {
+  font-size: 11.5px;
+  color: #7e308e;
+  background: #f6eff8;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid #e6d5eb;
+}
+.pBox-sublinks a:hover {
+  background: #7e308e;
+  color: #fff;
+}
+
+/* Cross-reference & spec tables */
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 28px 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+}
+.spec-table caption {
+  text-align: left;
+  font-weight: 700;
+  color: #2c1e33;
+  background: #f8f5fa;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 14px;
+}
+.spec-table thead th {
+  background: #f4f1f6;
+  color: #333;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid #7e308e;
+  border-right: 1px solid #e8e8e8;
+  white-space: nowrap;
+}
+.spec-table thead th:last-child {
+  border-right: none;
+}
+.spec-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #efefef;
+  border-right: 1px solid #f2f2f2;
+  color: #3a3a3a;
+  vertical-align: middle;
+}
+.spec-table tbody td:last-child {
+  border-right: none;
+}
+.spec-table tbody tr:hover {
+  background: #fcfafd;
+}
+.spec-table td img {
+  max-width: 110px;
+  max-height: 80px;
+  object-fit: contain;
+  display: block;
+}
+.spec-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #7e308e;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 1px solid #dcc4e2;
+  border-radius: 3px;
+  background: #faf6fc;
+  white-space: nowrap;
+}
+.spec-file-link:hover {
+  background: #7e308e;
+  color: #fff;
+}
+
+/* Product image gallery grid */
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 18px 0 26px 0;
+}
+.product-gallery figure {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  background: #fff;
+  text-align: center;
+}
+.product-gallery img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+.product-gallery figcaption {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #666;
+  word-break: break-word;
+}
+
+/* FAQ Accordion */
+.faq-section {
+  padding: 10px 0 36px 0;
+}
+.faq-list details {
+  border: 1px solid #e6e0ea;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  background: #fff;
+  padding: 0;
+}
+.faq-list summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 600;
+  color: #2c1e33;
+  font-size: 14.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  content: "+";
+  color: #7e308e;
+  font-size: 18px;
+  font-weight: 700;
+}
+.faq-list details[open] summary::after {
+  content: "−";
+}
+.faq-list details[open] summary {
+  border-bottom: 1px solid #f0eaf3;
+  background: #faf7fb;
+}
+.faq-list details p {
+  margin: 0;
+  padding: 14px 18px;
+  color: #4a4a4a;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Cross-reference search bar & chips */
+.xref-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0 18px 0;
+}
+.xref-filter-bar input[type="search"] {
+  flex: 1 1 280px;
+  max-width: 440px;
+  border: 1px solid #d0c4d6 !important;
+  border-radius: 4px;
+  padding: 0 12px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  background: #fff;
+  box-sizing: border-box;
+}
+.part-chip {
+  display: inline-block;
+  background: #f4eef7;
+  color: #3d2448;
+  border: 1px solid #e2d3e8;
+  border-radius: 3px;
+  padding: 2px 7px;
+  margin: 2px 4px 2px 0;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+/* Dedicated static category/subproduct blocks */
+.product-section-card {
+  border-bottom: 1px solid #ebebeb;
+  padding: 24px 0;
+}
+.product-section-card:last-child {
+  border-bottom: none;
+}
+.product-section-card h2,
+.product-section-card h3 {
+  color: #2c1e33;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.product-section-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.product-section-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  border-left: 4px solid #7e308e;
+  padding-left: 10px;
+}
+.product-desc {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+  margin-bottom: 16px;
+}
+
+/* Search results overlay */
+#searchResultsPanel {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-top: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+}
+#searchResultsPanel.open {
+  display: block;
+}
+.search-result-item {
+  display: block;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+  text-decoration: none;
+}
+.search-result-item:hover {
+  background: #faf5fc;
+}
+.search-result-title {
+  font-weight: 700;
+  color: #7e308e;
+  font-size: 14px;
+}
+.search-result-meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* About semantic capability/mission lists */
+.about-list {
+  margin: 0;
+  padding-left: 18px;
+  list-style-type: disc !important;
+}
+.about-list li {
+  list-style-type: disc !important;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+.industry-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.industry-chips span {
+  background: #f6eff8;
+  color: #5b2269;
+  border: 1px solid #e1cde6;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Contact status banner */
+#contactStatus {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  display: none;
+}
+#contactStatus.info {
+  display: block;
+  background: #f4eef8;
+  border: 1px solid #d4b8de;
+  color: #3c1c47;
+}
+#contactStatus.error {
+  display: block;
+  background: #fdecec;
+  border: 1px solid #f5bcbc;
+  color: #8a1f1f;
+}
+
+/* Footer quick AI / sitemap links */
+.footer-meta-links {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+.footer-meta-links a {
+  color: #7e308e;
+  margin-right: 12px;
+}
+.footer-meta-links a:hover {
+  text-decoration: underline;
+}
+
+/* Product page sidebar static links */
+.cat-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cat-sidebar-list > li {
+  border-bottom: 1px solid #efefef;
+}
+.cat-sidebar-list > li:last-child {
+  border-bottom: none;
+}
+.cat-sidebar-cat {
+  display: block;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #333;
+  background: #fafafa;
+}
+.cat-sidebar-cat.active,
+.cat-sidebar-cat:hover {
+  color: #7e308e;
+  background: #f7f0fa;
+}
+.cat-sidebar-subs {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 8px 0;
+  background: #fff;
+}
+.cat-sidebar-subs li a {
+  display: block;
+  padding: 6px 14px 6px 24px;
+  font-size: 13px;
+  color: #555;
+}
+.cat-sidebar-subs li a.active,
+.cat-sidebar-subs li a:hover {
+  color: #7e308e;
+  font-weight: 600;
+}
+
+/* Business images clean grid */
+.oem-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.oem-gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+}

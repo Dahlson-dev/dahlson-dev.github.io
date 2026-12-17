@@ -1,0 +1,265 @@
+{
+  "title": "Optical Sensor Cross-Reference & Replacement Guide",
+  "description": "Dahlson optical sensors and photo-microsensors compatible with common Omron (EE-SX series), Panasonic (PM series), and Honeywell (HOA series) part numbers.",
+  "entries": [
+    {
+      "dahlsonPart": "DST153-51LA",
+      "category": "Optical Interrupter (Transmissive)",
+      "compatibleBrands": "Honeywell",
+      "replaces": [
+        "HOA890",
+        "HOA880",
+        "HOA890-L51",
+        "HOA890-L55",
+        "HOA890-T51",
+        "HOA890-T55",
+        "HOA890-N51",
+        "HOA890-P51",
+        "HOA890-P55",
+        "HOA880-L51",
+        "HOA880-L55",
+        "HOA880-T51",
+        "HOA880-T55",
+        "HOA880-N51",
+        "HOA880-P51",
+        "HOA880-P55"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=39"
+    },
+    {
+      "dahlsonPart": "OGT-205T",
+      "category": "Optical Interrupter (Transmissive)",
+      "compatibleBrands": "Honeywell",
+      "replaces": [
+        "HOA0825",
+        "HOA0825-001",
+        "HOA0825-002",
+        "HOA0825-003",
+        "HOA0825-004"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=39"
+    },
+    {
+      "dahlsonPart": "OMP-A600",
+      "category": "Photo Micro Sensor (Small, K-Type, Cable)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-K44",
+        "PM-K44P",
+        "EE-SX670",
+        "EE-SX670-WR 1M",
+        "EE-SX670P-WR 1M",
+        "EE-SX670-C1J-R 0.1M",
+        "EE-SX670P-C1J-R 0.1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A601",
+      "category": "Photo Micro Sensor (Small, T-Type, Cable)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-T44",
+        "PM-T44P",
+        "EE-SX672",
+        "EE-SX672-WR 1M",
+        "EE-SX672P-WR 1M",
+        "EE-SX672-C1J-R 0.1M",
+        "EE-SX672P-C1J-R 0.1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A602",
+      "category": "Photo Micro Sensor (Small, R-Type, Cable)",
+      "compatibleBrands": "Omron",
+      "replaces": [
+        "EE-SX673",
+        "EE-SX673-WR 1M",
+        "EE-SX673P-WR 1M",
+        "EE-SX673-C1J-R 0.1M",
+        "EE-SX673P-C1J-R 0.1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A603",
+      "category": "Photo Micro Sensor (Small, L-Type, Cable)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-L44",
+        "PM-L44P",
+        "EE-SX671",
+        "EE-SX671-WR 1M",
+        "EE-SX671P-WR 1M",
+        "EE-SX671-C1J-R 0.1M",
+        "EE-SX671P-C1J-R 0.1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A604",
+      "category": "Photo Micro Sensor (Small, Y-Type, Cable)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-Y44",
+        "PM-Y44P",
+        "EE-SX674",
+        "EE-SX674-WR 1M",
+        "EE-SX674P-WR 1M",
+        "EE-SX674-C1J-R 0.1M",
+        "EE-SX674P-C1J-R 0.1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A610",
+      "category": "Photo Micro Sensor (Small, K-Type, Connector)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-K54",
+        "PM-K54P",
+        "EE-SX670",
+        "EE-SX670P",
+        "EE-SX670PA",
+        "EE-SX670R",
+        "EE-SX470",
+        "EE-SX470P"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A611",
+      "category": "Photo Micro Sensor (Small, T-Type, Connector)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-T54",
+        "PM-T54P",
+        "EE-SX672",
+        "EE-SX672P",
+        "EE-SX672A",
+        "EE-SX672R",
+        "EE-SX472",
+        "EE-SX472P"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A612",
+      "category": "Photo Micro Sensor (Small, R-Type, Connector)",
+      "compatibleBrands": "Omron",
+      "replaces": [
+        "EE-SX673",
+        "EE-SX673P",
+        "EE-SX673A",
+        "EE-SX673R",
+        "EE-SX473",
+        "EE-SX473P"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A613",
+      "category": "Photo Micro Sensor (Small, L-Type, Connector)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-L54",
+        "PM-L54P",
+        "EE-SX671",
+        "EE-SX671P",
+        "EE-SX671A",
+        "EE-SX671R",
+        "EE-SX471",
+        "EE-SX471P"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A614",
+      "category": "Photo Micro Sensor (Small, Y-Type, Connector)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-Y54",
+        "PM-Y54P",
+        "EE-SX674",
+        "EE-SX674P",
+        "EE-SX674A",
+        "EE-SX674R",
+        "EE-SX474",
+        "EE-SX474P"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A500",
+      "category": "Photo Micro Sensor (Ultra-Small, K-Type)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-K24",
+        "PM-K24P",
+        "EE-SX950",
+        "EE-SX950-W 1M",
+        "EE-SX950P-W 1M",
+        "EE-SX950-R 1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A501",
+      "category": "Photo Micro Sensor (Ultra-Small, R-Type)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-R24",
+        "PM-R24P",
+        "EE-SX953",
+        "EE-SX953-W 1M",
+        "EE-SX953P-W 1M",
+        "EE-SX953-R 1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A502",
+      "category": "Photo Micro Sensor (Ultra-Small, F-Type)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-F24",
+        "PM-F24P",
+        "EE-SX952",
+        "EE-SX952-W 1M",
+        "EE-SX952P-W 1M",
+        "EE-SX952-R 1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A503",
+      "category": "Photo Micro Sensor (Ultra-Small, L-Type)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-L24",
+        "PM-L24P",
+        "EE-SX951",
+        "EE-SX951-W 1M",
+        "EE-SX951P-W 1M",
+        "EE-SX951-R 1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    },
+    {
+      "dahlsonPart": "OMP-A504",
+      "category": "Photo Micro Sensor (Ultra-Small, U-Type)",
+      "compatibleBrands": "Panasonic / Omron",
+      "replaces": [
+        "PM-U24",
+        "PM-U24P",
+        "PM-U24-R",
+        "EE-SX954",
+        "EE-SX954-W 1M",
+        "EE-SX954P-W 1M",
+        "EE-SX954-R 1M"
+      ],
+      "productLink": "product.html?pfNo=17&pNo=38"
+    }
+  ]
+}

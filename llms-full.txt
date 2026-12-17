@@ -1,0 +1,396 @@
+# Dahlson (달슨) — Complete Company & Product Reference
+
+> Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
+
+- Website: https://dahlson-dev.github.io/
+- Email: sales@dahlson.co.kr
+- Phone: +82-63-452-5357 | Fax: +82-63-211-5357
+- Address: (54852) 407ho Jeonju Innovation Startup Hub, 67 Yusang-ro, Deokjin-gu, Jeonju-si, Jeollabuk-do, Republic of Korea.
+
+---
+
+## About Dahlson
+
+Dahlson was founded to meet diverse customer engineering needs and solve complex technical sensing challenges. We supply opto-electronic and ultrasonic sensors backed by deep application engineering support — understanding not only individual semiconductor components, but also how they perform inside customer systems.
+
+We work with customers worldwide across Medical, Industrial Automation, Office Automation (OA), Automotive, and Consumer Electronics markets.
+
+### Capabilities
+- Opto-electronic components (LEDs, Photodiodes, Phototransistors, Photo ICs, Optical Interrupters)
+- Semiconductor fabrication service (Bi-polar Fab & CMOS chip design support)
+- Customizing service (sensor modularization, narrow-wavelength sorted LEDs, optical-filtered detectors)
+- Ultrasonic sensing solutions (liquid flow and medical infusion-pump air-bubble detection)
+- OEM business (semiconductor packaging in Lead Frame, COB, Metal Can, Plastic packages & testing)
+- Failure analysis capability (SAT, High-scope inspection, Electrical parameter analyzer)
+- Reliability test service
+
+### Target Industries
+Medical Devices, Industrial Automation, Office Automation (OA), Automotive, Consumer Electronics
+
+## Business Services
+
+### Custom Design Service (https://dahlson-dev.github.io/business.html?page=cds)
+As customers increasingly require tailored sensing solutions, our Custom Design Service supports full module realization. Even after selecting the right optical or ultrasonic components, developing a production-ready module can be time-consuming. Dahlson provides one-stop circuit design, PCB artwork, sample build, and performance evaluation.
+
+### Sensor Solution Providing (https://dahlson-dev.github.io/business.html?page=ssp)
+Our role is to help customers select and validate the right sensing technology quickly. Using simulation and working data acquisition through LabVIEW, our experienced engineers guide customers to the optimal parts, manufacturing process, and mass-production setup.
+
+### OEM Business (https://dahlson-dev.github.io/business.html?page=oem)
+Customers can design directly with our open-tool packages (lead frame, COB, metal can, and plastic packages). We provide fabrication, semiconductor packaging, electrical/optical testing, and tape-and-reel packing together with strategic manufacturing partners certified in ISO 9001, ISO 14001, and TS/IATF 16949.
+
+### Distribution And Representatives (https://dahlson-dev.github.io/business.html?page=dar)
+We welcome new manufacturing sources and technology partners seeking expansion into the Korean and global markets. With established customers across industrial, medical, automotive, and OA applications, Dahlson provides technical representation and dedicated application engineering support.
+
+---
+
+## Product Catalog & Technical Specifications
+
+### LEDs (https://dahlson-dev.github.io/products/leds.html)
+We can provide very various LEDs with standard and unique package. Narrow wavelength sorting, mixed light source; bi-color, tri-color.
+
+#### LEDs — Plastic Package (https://dahlson-dev.github.io/products/leds.html#plastic-package)
+**Light Emitting Diode**
+
+| Model No | Radiant Intensity Po[mW] / Typ. | Radiant Intensity Po[mW] / IF[mA] | Forward Voltage VF[V] / Typ. | Forward Voltage VF[V] / IF[mA] | Peak Wavelength Λp[nm] / Typ. | Peak Wavelength Λp[nm] / IF[mA] | Half Angle θ [deg.] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OL63TMLE | 310~470 | 20 | 2.1 | 20 | 632 | 20 | ±40 |
+| OL94TMLE | 3.0 | 20 | 1.2 | 20 | 940 | 20 | ±30 |
+| HL-508H256WC-HD |  |  | 3.2 | 20 |  |  | 15 |
+
+#### LEDs — Metal can Package (https://dahlson-dev.github.io/products/leds.html#metal-can-package)
+**Light Emitting Diode**
+
+| Model No | Radiant Intensity PO[mW] / Typ. | Radiant Intensity PO[mW] / IF[mA] | Forward Voltage VF[V] / Typ. | Forward Voltage VF[V] / IF[mA] | Peak Wavelength Λp[nm] / Typ. | Peak Wavelength Λp[nm] / IF[mA] | half Angle θ[deg.] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OL375KFF | 1.2~1.8 | 20 | 3.6 | 20 | 375~380 | 20 | 35 |
+| OL375KLB | 1.2~1.8 | 20 | 3.6 | 20 | 375~380 | 20 | 6 |
+| OL43KLB | 55 | 20 | 3.3 | 20 | 427 | 20 | ±12 |
+| OL45KLB | 85 | 20 | 3.1 | 20 | 445~475 | 20 | ±8 |
+| OL47KLB | 35 | 20 | 3.2 | 20 | 430~480 | 20 | ±8 |
+| OL52KLB | 6.3 cd | 20 | 3.2 | 20 | 520 | 20 | ±15 |
+| OL66MLF | 1.2 | 20 | 1.8 | 20 | 670 | 20 | ±32 |
+| OL85KLE | 12 | 50 | 1.6 | 80 | 850 | 50 | ±30 |
+| OL85KNAA | 2.4 | 50 | 1.7 | 50 | 850 | 50 | ±2 |
+| OL85MLF | 1.5 | 50 | 1.55 | 50 | 850 | 50 | ±32 |
+| OL87KLB | 35 mW/Sr | 20 | 1.39 | 20 | 870 | 20 | ±9 |
+| OL87KLB-HL | 35 | 20 | 1.39 | 20 | 870 | 20 | ±9 |
+| OL87MLF | 3.5 | 20 | 1.39 | 50 | 860~880 | 20 | ±32 |
+| OL94KLA | 2.5 | 20 | 1.3 | 20 | 940 | 20 | ±7 |
+| OL94KLB | 3.5 | 20 | 1.3 | 20 | 940 | 20 | ±8 |
+| OL94KLC | 3.5 | 20 | 1.3 | 20 | 940 | 20 | ±8 |
+| OL94KLE | 8 | 100 | 1.4 | 100 | 940 | 20 | ±40 |
+| OL94MLF | 5 | 20 | 1.4 | 20 | 940 | 20 | ±32 |
+| OL94KFF | 3.6 | 100 | 1.3 | 100 | 940 | 20 | ±36 |
+
+#### LEDs — SPO2 (https://dahlson-dev.github.io/products/leds.html#spo2)
+**Multi Emitter**
+
+| Model No. | RED / Forward Voltage VF [v] | RED / Radiant Intensity Po [mW] | RED / Peak Wavelength Λp [nm] | IR / Forward Voltage VF [v] | IR / Radiant Intensity Po [mW] | IR / Peak Wavelength Λp [nm] |
+| --- | --- | --- | --- | --- | --- | --- |
+| MLP692-E1 | 1.95 | 2.0 | 658~662 | 1.35 | 2.8 | 875~895 |
+| MLP692-F | 1.8 | 4.0~6.5 | 658~664 | 1.28 | 3.0~5 | 905~925 |
+| OL660880HM2-2 | 1.8 | 1.2 | 659~663 | 1.4 | 2.5 | 870 |
+| OL660880HM2-3 | 1.8 | 1.2 | 659~663 | 1.4 | 2.5 | 870 |
+| OL660905HM2-2 | 1.8 | 0.32 | 660 | 1.28 | 1 | 905 |
+| OL660905HM2-3 | 1.8 | 0.32 | 660 | 1.28 | 1 | 905 |
+| OL660905HM2-3(H) | 1.8 | 1.2 | 660 | 1.28 | 1 | 905 |
+| OL660940HM2-2 | 1.8 | 0.16 | 660 | 1.25 | 5 | 940 |
+| OL660940HM2-3 | 1.8 | 1.2 | 659~663 | 1.28 | 5 | 940 |
+| OL660910VM2-2 | 1.8 | 0.44 | 657~672 | 1.25 | 1 | 910 |
+| OL660905VM2-2(L) | 1.8 | 0.32 | 660 | 1.28 | 1 | 905 |
+
+#### LEDs — High Power LED (https://dahlson-dev.github.io/products/leds.html#high-power-led)
+High-Brightness Visible LED With R,G,B
+
+OLXXF Series
+- Designed for high brightness portable LED projector
+- emitting area : 3.9mm2 (1.63 × 2.40)
+- Thermally efficient common anode(R)/cathode(G, B) copper-core PCB Package
+
+**Projector LED**
+
+| Product No. | Variant / Type | Absolute Maximum Ratings / maximum current(CW) [A] | Absolute Maximum Ratings / Maximum Current(Pulsed) [A] | Absolute Maximum Ratings / Absolute Maximum Junction Temp. [℃] | Electro-Optical Characteristics (Tref=40℃, Typ value) / Reference Duty Cycle [%] | Electro-Optical Characteristics (Tref=40℃, Typ value) / Test peak drive current [A] | Electro-Optical Characteristics (Tref=40℃, Typ value) / Peak luminous flux [Im] | Electro-Optical Characteristics (Tref=40℃, Typ value) / dominant wavelength [nm] | Electro-Optical Characteristics (Tref=40℃, Typ value) / Forward Voltage [V] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OLXXF-1116 Series | Red | 6 | 12 | 125 | 25 | 9.8 | 1000 | 616 | 2.6 |
+| OLXXF-1116 Series | Green | 6 | 12 | 150 | 50 | 9.8 | 2400 | 557 | 4.0 |
+| OLXXF-1116 Series | Blue | 6 | 12 | 150 | 25 | 9.8 | 380 | 458 | 3.9 |
+| OLXXF-800 Series | Red | 6 | 12 | 125 | 25 | 10 | 1100 | 612 | 2.6 |
+| OLXXF-800 Series | Green | 6 | 13 | 150 | 50 | 10 | 2460 | 555 | 3.5 |
+| OLXXF-800 Series | Blue | 6 | 13 | 150 | 25 | 10 | 390 | 460 | 3.5 |
+
+#### LEDs — COB Package (https://dahlson-dev.github.io/products/leds.html#cob-package)
+COB Package
+
+### Detectors (https://dahlson-dev.github.io/products/detectors.html)
+Standard photo diode, TR, InGaAs PD, Color sensor, thin film coated detector with various package and customized design.
+
+#### Detectors — Photo IC (https://dahlson-dev.github.io/products/detectors.html#photo-ic)
+**Photo IC**
+
+| Product No | Current consumption IDD PI=0 [V] | Threshold input power PTH [mA] | Fall time Tf, 15pF, RL=10kΩ [ns] | High level output Voltage VOH, PI=0, IOH=4mA [V] | Low level output voltage VOL, PI=500uW, ILO=4mA [V] |
+| --- | --- | --- | --- | --- | --- |
+| ORI1210AS | Typ, 1.2 | Typ. 2.0 | Typ. 4 | min4.6 | max 3.0 |
+
+#### Detectors — Photo IC_Ambient Light Sensor (https://dahlson-dev.github.io/products/detectors.html#photo-ic-ambient-light-sensor)
+■Description
+Low cost ambient light sensor with a current output which is directly proportional to the ambient light level. It has a built-in optical filter to provide a response which is close to the human eye, or "Photopic'. The output current can be converted to a voltage by connecting it in series with a resistor. The dynamic range is determined by the external resistor and power supply(10K and 5V gives a range of 0 to 160 Lux, but can be over 700 Lux with a 1K resistor). The internal dark current cancellation circuit enables a stable accuracy over the full temperature range. even at low light levels.
+
+**Photo IC — Ambient Light Sensor**
+
+| Product No. |
+| --- |
+| MIL1A-2F5_3mm |
+| MIL1A-2F5-1_5mm |
+| MIL1A-2F5R1_3mm |
+| MIL1A-2F5R1-1_5mm |
+| MIP1A-2F5R1 |
+
+#### Detectors — Photo Diode_Metal Can (https://dahlson-dev.github.io/products/detectors.html#photo-diode-metal-can)
+**Photo diode**
+
+| Model No. | Channel / Type | Light CurrentISH[㎛] | Dark current ID | Spectral Sensitivityλ[㎚] | Half Angle θ [deg.] | Package Type. |
+| --- | --- | --- | --- | --- | --- | --- |
+| OPU13KFF | - | 13 | 100 | 300~1100 | ±36 | Metal can |
+| OPU13KLB | - | 75 | 100 | 300~1100 | ±11 | Metal can |
+| OPI13KLB2 | - | 54 | 100 | 750~1100 | ±60 | Metal can |
+| OPI13MLF | - | 13 | 100 | 450~1100 | ±60 | Metal can |
+| OPI16KFF | - | 22 | 100 | 450~1100 | ±32 | Metal can |
+| OPI20MLF | - | 30 | 100 | 450~1100 | ±60 | Metal can |
+| OPI20MLF2 | - | 23 | 100 | 750~1100 | ±60 | Metal can |
+| OPI43KFF | - | 100 | 100 | 450~1100 | ±70 | Metal can |
+| OPU43KFF | - | 85 | 100 | 300~1100 | ±70 | Metal can |
+| OPU43KFFG | - | 110 | 100 | 300~1100 | ±70 | Metal can |
+| OPI20TFF-F | RED | 12.1 | 100 | 570~700 | ±60 | Lead Frame |
+| OPI20TFF-F | GREEN | 5.8 | 100 | 470~670 | ±60 | Lead Frame |
+| OPI20TFF-F | BLUE | 17.7 | 100 | 400~560 | ±60 | Lead Frame |
+| OPI20TMF-3C | RED | 0.3A/W | 100 | 585~770 | ±60 | COB |
+| OPI20TMF-3C | GREEN | 0.19A/W | 100 | 470~595 | ±60 | COB |
+| OPI20TMF-3C | BLUE | 0.15A/W | 100 | 400~515 | ±60 | COB |
+| OP20M2-2 | - | 34 | 100 | 450~1100 | ±60 | COB |
+| OP20M2-3 | - | 34 | 100 | 450~1100 | ±60 | COB |
+| OD30M1 | - | 75 | 100 | 450~1100 | ±60 | COB |
+| OP304TL | - | 87 | 100 | 450~1100 | ±60 | COB |
+| OP30TMF-2 | - | 75 | 100 | 450~1100 | ±60 | COB |
+| OPI30CFF | - | 75 | 100 | 450~1100 | ±70 | Ceramic |
+| OPU30CFF | - | 18 | 100 | 300~1100 | ±70 | Ceramic |
+| OD43P1 | - | 120 | 100 | 750~1100 | ±60 | COB |
+| OD43P2 | - | 80 | 100 | 750~1100 | ±60 | COB |
+| OPI43KFF | - | 100 | 100 | 450~1100 | ±70 | Metal can |
+| OPU43KFF | - | 85 | 100 | 300~1100 | ±70 | Metal can |
+| OPU43KFFG | - | 110 | 100 | 300~1100 | ±70 | Metal can |
+| ODN1005-02(M) | - | 15 | 100 | 450~1100 | ±60 | COB |
+
+#### Detectors — Photo Transistor (https://dahlson-dev.github.io/products/detectors.html#photo-transistor)
+**Photo Transistor**
+
+| Model No. | Light Current ICEL [mA] / Typ. | Light Current ICEL [mA] / Ev[lux] | dark current ICEO[㎚] | spectral Sensitivity λ[㎚] | Peak Wavelength Λ[㎚] | Half Angle θ [deg.] | Package |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OTD06KLA | 7.5 | 200 | 100 | 450~1050 | 880 | ±6 | Metal Can |
+| OTD06KFF | 0.5 | 200 | 100 | 450~1050 | 880 | ±42 | Metal Can |
+| OTD06TMLE | 4 | 200 | 100 | 700~1100 | 880 | ±30 | Plastic |
+| OTD10KLB | 6 | 200 | 200 | 450~1050 | 880 | ±15 | Metal Can |
+| OTD10KLC | 22 | 200 | 200 | 450~1050 | 880 | ±15 | Metal Can |
+| OTD10KLCG | 22 | 200 | 200 | 450~1050 | 880 | ±15 | Metal Can |
+| OTD10MLF | 4 | 200 | 200 | 450~1050 | 880 | ±15 | Metal Can |
+| OHT0506P | 0.8 | 1000 | 100 | 450~110 | 880 | ±60 | COB |
+
+### Optical Sensors (https://dahlson-dev.github.io/products/optical-sensors.html)
+Analog slotted switch, Digital photo-microsensor, Light curtain, UV-sensor, distance sensor are available.
+
+#### Optical Sensors — PSD (https://dahlson-dev.github.io/products/optical-sensors.html#psd)
+Description
+- OSM-RPSD30, OMS-RPSD80 are a distance measuring sensor unit.
+Composed of an integrated combination of PSD, infrared emitting diode and signal processing circuit.
+
+Features
+- Analog output type
+- Distance measuring range
+- OMS-RPSD30 : 5 to 30cm
+- OMS-RPSD80 : 10 to 80cm
+- Package size : 29.5 13 13.5mm
+
+Application
+- Robot cleaner
+- Touch-less switch
+- ATM , Copy machine
+- Human Detector
+
+**PSD**
+
+| Parameter / Symbol | Supply voltage / Vcc | Average supply current / Icc | Output voltage / Vo | Distance measuring / ΔL | Output voltage differential / ΔVo |
+| --- | --- | --- | --- | --- | --- |
+| OMS-RPSD30 | 4.5 to 5.5 | 18 | 0.5 | 5~30 | 2.7 |
+| OMS-RPSD80 | 4.5 to 5.5 | 18 | 0.5 | 10~80 | 1.7 |
+| Unit | V | mA | V | CM | V |
+
+#### Optical Sensors — Light Curtain (https://dahlson-dev.github.io/products/optical-sensors.html#light-curtain)
+Area sensor is consist of transmitter and receivers, which detect specific area in order to check size and location.
+
+**Area Sensor**
+
+| Detection type | Detection range[m] | Beam Axis | Beam Pitch[mm] | Detection Size | Power Supply |
+| --- | --- | --- | --- | --- | --- |
+| Transmissive type / (Emitter & Receiver separated type) | 2~8 | 12 channels | 100 | Φ110mm≤opaque object | 12~24VDC ± ripple 10% below |
+
+#### Optical Sensors — Photo Micro Sensor (https://dahlson-dev.github.io/products/optical-sensors.html#photo-micro-sensor)
+Description
+Horseshoe with two independent outputs of the photo micro sensor.
+
+Features
+- Ultra Small Package and Small Package
+- 5 Types of design configuration
+- Built-in over current protection circuit
+- Built-in Reverse polarity and Output error connection protection circuit
+- Equipped with two independent outputs
+- 3 can be identified from the direction indicator
+
+Application
+- Industrial sensors
+- Automation Equipnemt
+
+**Photo Micro Sensor**
+
+| Part No. | Package Type | Type | Sensing Range | Output | Output Configuration | Indicator | Indicator mode | Remark. | Appearance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OMP-A500 | Ultra-Small Package | K Type | 5mm(fixed) | NPN open-Collector Transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/500.jpg) |
+| OMP-A501 | Ultra-Small Package | R Type | 5mm(fixed) | NPN open-Collector Transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/501.jpg) |
+| OMP-A502 | Ultra-Small Package | F Type | 5mm(fixed) | NPN open-Collector Transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/502.jpg) |
+| OMP-A503 | Ultra-Small Package | L Type | 5mm(fixed) | NPN open-Collector Transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/503.jpg) |
+| OMP-A504 | Ultra-Small Package | U Type | 5mm(fixed) | NPN open-Collector Transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/504.jpg) |
+| OMP-A600 | Small Package | K Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/600.jpg) |
+| OMP-A601 | Small Package | R Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/601.jpg) |
+| OMP-A602 | Small Package | F Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/602.jpg) |
+| OMP-A603 | Small Package | L Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/603.jpg) |
+| OMP-A604 | Small Package | U Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/604R1.png) |
+| OMP-A610 | Small Package | K Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/610.jpg) |
+| OMP-A610A | Small / Package | K Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs(Light-ON, Dark-ON) | 3 | no incident light | 1m cable |  |
+| OMP-A611 | Small Package | R Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/611.jpg) |
+| OMP-A611A | Small Package | R Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs(Light-ON, Dark-ON) | 3 | no incident light | 1m cable |  |
+| OMP-A612 | Small Package | F Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/612.jpg) |
+| OMP-A612A | Small Package | F Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs(Light-ON, Dark-ON) | 3 | no incident light | 1m cable |  |
+| OMP-A613 | Small Package | L Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/613.jpg) |
+| OMP-A613A | Small Package | L Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs(Light-ON, Dark-ON) | 3 | no incident light | 1m cable |  |
+| OMP-A614 | Small Package | U Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs / (Light-ON, Dark-ON) | 3 | incident light | 1m cable | [Image](upload/38/614.jpg) |
+| OMP-A614 | Small Package | U Type | 5mm(fixed) | NPN open-collector transistor | 2 outputs(Light-ON, Dark-ON) | 3 | no incident light | 1m cable |  |
+
+#### Optical Sensors — Interrupter Transmissive Type (https://dahlson-dev.github.io/products/optical-sensors.html#interrupter-transmissive-type)
+**Interrupter Transmissive Type**
+
+| Product No. | Gap [mm] | Slit [mm] | LED / Peak Wavelength [nm] | LED / Reverse Voltage [V] | LED / Power Dissipation [mW] | Detector / Light Current [mA] | Detector / Collector Current [mA] | Detector / Collector Dark Current [nA] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OGT-201T | 3.2 | 0.5 | 940 | 5 | 100 | 1~10 | 40 | 100 |
+| OGT-202T | 5 | 0.5 | 940 | 5 | 100 | 1~10 | 40 | 100 |
+| OGT-203T | 5 | 0.5 | 940 | 5 | 100 | 1~10 | 40 | 100 |
+| OGT-204T | 10 | Non | 940 | 5 | 100 | 1~10 | 40 | 100 |
+| OGT-205T | 4.2 | Non | 940 | 5 | 100 | 1~10 | 40 | 100 |
+| DST153-51LA | 3.11 | 0.254 / /1.27 | 940 | 5 | 100 | 1~10 | 40 | 100 |
+
+#### Optical Sensors — Interrupter Reflective Type (https://dahlson-dev.github.io/products/optical-sensors.html#interrupter-reflective-type)
+**Interrupter Reflective Type**
+
+| Product No. | Size | LED / Forward Current @IF=20mA | LED / Peak Wavelength [nm] | Detector / Dark Current @VCE=10 [nm] | Coupling / Light Current @VCE=2V d=1mm[㎂] | Coupling / Leakage current @VCE=2V, IF=4mA[㎛] |
+| --- | --- | --- | --- | --- | --- | --- |
+| OGR2014R | 2.0 × 1.4 × 0.75 | 1.2 | 940 | 100 | 0.5 | 1 |
+| ORT3020R | 3.0 × 3.0 × 0.75 | 1.2 | 940 | 100 | 0.5 | 1 |
+| OGR-3020T | 3.0 × 2.0 × 1.05 | 1.2 | 940 | 100 | 900 | 20 |
+
+#### Optical Sensors — Interrupter Separate Type (https://dahlson-dev.github.io/products/optical-sensors.html#interrupter-separate-type)
+**Interrupter Separate Type**
+
+| Product No. | LED / Forward Voltage [v]Typ | LED / Peak Wavelength IF=60mA [㎚] | Detector / Collector Current [mA] | Detector / Collector-emitter Voltage[v] | Detector / Light Current IF=20mA, [mA]Typ | Detector / Current Transfer Ratio*1 L=100mm VCE=5V, IF20mA | Detector / Collector-Emitter Dark Current VCE=10V [nA]Typ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OGT-301T / OGT-302T | 1.2 | 940 | 40 | 30 | 2.0 | 0.1 | 1.0 |
+| OGT-401T / OGT-402T | 1.2 | 940 | 40 | 30 | 2.0 | 0.1 | 1.0 |
+| OGT-403T / OGT-404T | 1.2 | 940 | 40 | 30 | 2.0 | 0.1 | 1.0 |
+
+### Ultrasonic Sensors (https://dahlson-dev.github.io/products/ultrasonic-sensors.html)
+We can provide ultrasonic sensor solution as well, it’s fully customized.
+
+Application is Medical industry.
+
+#### Ultrasonic Sensors — Air Bubble Sensor (https://dahlson-dev.github.io/products/ultrasonic-sensors.html#air-bubble-sensor)
+■ Description
+-The bubble sensor is ultrasonic transmissive type to detect bubble in tube.
+
+■ Applications
+-Infusion pump
+
+### Sensor Modules (https://dahlson-dev.github.io/products/sensor-modules.html)
+Sensor Modules
+
+#### Sensor Modules — Scoliosis brace (https://dahlson-dev.github.io/products/sensor-modules.html#scoliosis-brace)
+■ Description
+- Scoliosis brace attachment sensor module
+- Sensor module for temperature, pressure measurement
+- Operates for more than 6months with 2032 battery
+- Supports USB, bluetooth data transmission
+
+**Scoliosis brace**
+
+| Items | Performance | Note |
+| --- | --- | --- |
+| Power | 3.2V Coin battery | 2032 Standard |
+| Communication Standards | USB CDC |  |
+| Battery operating life | 6 Months | Based on 20-minute cycle storage |
+| Storage capacity | 9 Month supply |  |
+| Storage interval | 20minutes |  |
+| Storage information | time(YYYY-MM-DD-hh-dd)pressure, temperature |  |
+| Measuring pressure range | 5g~4kg | Output in percentage |
+| Operating temperature | 0~50 C |  |
+
+#### Sensor Modules — RF LED controllers (https://dahlson-dev.github.io/products/sensor-modules.html#rf-led-controllers)
+RF LED controllers(Test)
+
+#### Sensor Modules — Stage sensor module (https://dahlson-dev.github.io/products/sensor-modules.html#stage-sensor-module)
+stage sensor module(test)
+
+### Header (https://dahlson-dev.github.io/products/header.html)
+We provide engineered header for lasers.
+We can provide customizing services as well.
+
+**Laser Header**
+
+| Model | Dia. (mm) | Chip Place Height (mm) | Lead (mm) | Drawing |
+| --- | --- | --- | --- | --- |
+| M1-1487 | 9 | 3 | 14 | [Drawing/File](upload/56/M1-1487.png) |
+
+---
+
+## Optical Sensor Cross-Reference & Replacement Guide (https://dahlson-dev.github.io/products/cross-reference.html)
+Dahlson optical sensors and photo-microsensors compatible with common Omron (EE-SX series), Panasonic (PM series), and Honeywell (HOA series) part numbers.
+
+| Dahlson Part No. | Category | Compatible Brands | Replaceable Part Numbers |
+| --- | --- | --- | --- |
+| DST153-51LA | Optical Interrupter (Transmissive) | Honeywell | HOA890, HOA880, HOA890-L51, HOA890-L55, HOA890-T51, HOA890-T55, HOA890-N51, HOA890-P51, HOA890-P55, HOA880-L51, HOA880-L55, HOA880-T51, HOA880-T55, HOA880-N51, HOA880-P51, HOA880-P55 |
+| OGT-205T | Optical Interrupter (Transmissive) | Honeywell | HOA0825, HOA0825-001, HOA0825-002, HOA0825-003, HOA0825-004 |
+| OMP-A600 | Photo Micro Sensor (Small, K-Type, Cable) | Panasonic / Omron | PM-K44, PM-K44P, EE-SX670, EE-SX670-WR 1M, EE-SX670P-WR 1M, EE-SX670-C1J-R 0.1M, EE-SX670P-C1J-R 0.1M |
+| OMP-A601 | Photo Micro Sensor (Small, T-Type, Cable) | Panasonic / Omron | PM-T44, PM-T44P, EE-SX672, EE-SX672-WR 1M, EE-SX672P-WR 1M, EE-SX672-C1J-R 0.1M, EE-SX672P-C1J-R 0.1M |
+| OMP-A602 | Photo Micro Sensor (Small, R-Type, Cable) | Omron | EE-SX673, EE-SX673-WR 1M, EE-SX673P-WR 1M, EE-SX673-C1J-R 0.1M, EE-SX673P-C1J-R 0.1M |
+| OMP-A603 | Photo Micro Sensor (Small, L-Type, Cable) | Panasonic / Omron | PM-L44, PM-L44P, EE-SX671, EE-SX671-WR 1M, EE-SX671P-WR 1M, EE-SX671-C1J-R 0.1M, EE-SX671P-C1J-R 0.1M |
+| OMP-A604 | Photo Micro Sensor (Small, Y-Type, Cable) | Panasonic / Omron | PM-Y44, PM-Y44P, EE-SX674, EE-SX674-WR 1M, EE-SX674P-WR 1M, EE-SX674-C1J-R 0.1M, EE-SX674P-C1J-R 0.1M |
+| OMP-A610 | Photo Micro Sensor (Small, K-Type, Connector) | Panasonic / Omron | PM-K54, PM-K54P, EE-SX670, EE-SX670P, EE-SX670PA, EE-SX670R, EE-SX470, EE-SX470P |
+| OMP-A611 | Photo Micro Sensor (Small, T-Type, Connector) | Panasonic / Omron | PM-T54, PM-T54P, EE-SX672, EE-SX672P, EE-SX672A, EE-SX672R, EE-SX472, EE-SX472P |
+| OMP-A612 | Photo Micro Sensor (Small, R-Type, Connector) | Omron | EE-SX673, EE-SX673P, EE-SX673A, EE-SX673R, EE-SX473, EE-SX473P |
+| OMP-A613 | Photo Micro Sensor (Small, L-Type, Connector) | Panasonic / Omron | PM-L54, PM-L54P, EE-SX671, EE-SX671P, EE-SX671A, EE-SX671R, EE-SX471, EE-SX471P |
+| OMP-A614 | Photo Micro Sensor (Small, Y-Type, Connector) | Panasonic / Omron | PM-Y54, PM-Y54P, EE-SX674, EE-SX674P, EE-SX674A, EE-SX674R, EE-SX474, EE-SX474P |
+| OMP-A500 | Photo Micro Sensor (Ultra-Small, K-Type) | Panasonic / Omron | PM-K24, PM-K24P, EE-SX950, EE-SX950-W 1M, EE-SX950P-W 1M, EE-SX950-R 1M |
+| OMP-A501 | Photo Micro Sensor (Ultra-Small, R-Type) | Panasonic / Omron | PM-R24, PM-R24P, EE-SX953, EE-SX953-W 1M, EE-SX953P-W 1M, EE-SX953-R 1M |
+| OMP-A502 | Photo Micro Sensor (Ultra-Small, F-Type) | Panasonic / Omron | PM-F24, PM-F24P, EE-SX952, EE-SX952-W 1M, EE-SX952P-W 1M, EE-SX952-R 1M |
+| OMP-A503 | Photo Micro Sensor (Ultra-Small, L-Type) | Panasonic / Omron | PM-L24, PM-L24P, EE-SX951, EE-SX951-W 1M, EE-SX951P-W 1M, EE-SX951-R 1M |
+| OMP-A504 | Photo Micro Sensor (Ultra-Small, U-Type) | Panasonic / Omron | PM-U24, PM-U24P, PM-U24-R, EE-SX954, EE-SX954-W 1M, EE-SX954P-W 1M, EE-SX954-R 1M |
+
+---
+
+## Frequently Asked Questions
+
+### What products does Dahlson manufacture and supply?
+Dahlson supplies opto-electronic and ultrasonic sensing components including LEDs (Plastic, Metal Can, SpO2 multi-emitters, High Power RGB projector LEDs, COB), Photodetectors (Photo IC, Ambient Light Sensors, Metal Can Photodiodes, Phototransistors), Optical Sensors (Photo Micro Sensors, Transmissive/Reflective/Separate Interrupters, PSD distance sensors, Light Curtains), Ultrasonic Air-Bubble Sensors, Custom Sensor Modules, and Engineered Laser Headers.
+
+### Does Dahlson offer drop-in replacements for Omron EE-SX, Panasonic PM, or Honeywell HOA optical sensors?
+Yes. Dahlson OMP-A500/A600/A610 series photo-microsensors are designed as replacements for Panasonic PM-24/44/54 series and Omron EE-SX670/470/950 series. Dahlson DST153-51LA replaces Honeywell HOA880/HOA890 series, and OGT-205T replaces Honeywell HOA0825 series. See the Part Cross-Reference Guide on our Product page.
+
+### Can Dahlson customize optical or ultrasonic sensors for medical and industrial applications?
+Yes. Dahlson provides one-stop Custom Design Service (CDS) and Sensor Solution Providing (SSP), covering narrow wavelength LED sorting, filtered photodetectors, ultrasonic infusion-pump air-bubble detection, circuit design, PCB artwork, LabVIEW evaluation, failure analysis (SAT, high-scope, electrical parameter analysis), and reliability testing.
+
+### How can I request samples, datasheets, or a quotation from Dahlson?
+Contact Dahlson directly by email at sales@dahlson.co.kr or by phone at +82-63-452-5357, or submit an inquiry on our Contact Us page. Our office is located at Jeonju Innovation Startup Hub, Jeonju-si, Republic of Korea.

@@ -1,0 +1,69 @@
+{
+  "brandName": "Dahlson",
+  "brandNameKo": "달슨",
+  "tagline": "Solution for you",
+  "subtitle": "Semiconductor & Sensor Specialized Company",
+  "baseUrl": "https://dahlson-dev.github.io",
+  "officialDomain": "https://www.dahlson.co.kr",
+  "googleSiteVerification": "UlUopG5901V3uCWzWtWblSUX1jJAYwrilTX6OG22qaw",
+  "description": "Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.",
+  "keywords": [
+    "Dahlson",
+    "Optical Sensors",
+    "Photo Micro Sensor",
+    "Digital Photo-Microsensor",
+    "Light Curtain",
+    "Interrupter Sensor",
+    "Ultrasonic Air Bubble Sensor",
+    "LED Package",
+    "Photodetectors",
+    "Photodiode",
+    "Phototransistor",
+    "Photo IC",
+    "Ambient Light Sensor",
+    "Sensor Modules",
+    "Laser Header",
+    "Semiconductor OEM Packaging",
+    "Omron EE-SX670 Replacement",
+    "Panasonic PM-K44 Replacement",
+    "Honeywell HOA890 Replacement"
+  ],
+  "company": {
+    "legalName": "Dahlson",
+    "founded": "2016",
+    "address": "(54852) 407ho Jeonju Innovation Startup Hub, 67 Yusang-ro, Deokjin-gu, Jeonju-si, Jeollabuk-do, Republic of Korea.",
+    "streetAddress": "407ho Jeonju Innovation Startup Hub, 67 Yusang-ro, Deokjin-gu",
+    "city": "Jeonju-si",
+    "region": "Jeollabuk-do",
+    "postalCode": "54852",
+    "country": "KR",
+    "phone": "+82-63-452-5357",
+    "fax": "+82-63-211-5357",
+    "email": "sales@dahlson.co.kr",
+    "copyright": "Copyright © 2016–2026 Dahlson. All Rights Reserved."
+  },
+  "contactForm": {
+    "formspreeEndpoint": "",
+    "fallbackMailto": "sales@dahlson.co.kr"
+  },
+  "sliders": [
+    {
+      "image": "upload/slider/slider1.jpg",
+      "alt": "Dahlson Semiconductor & Sensor Solutions Banner 1",
+      "title": "",
+      "subtitle": ""
+    },
+    {
+      "image": "upload/slider/slider2.jpg",
+      "alt": "Dahlson Semiconductor & Sensor Solutions Banner 2",
+      "title": "",
+      "subtitle": ""
+    },
+    {
+      "image": "upload/slider/slider6[2].jpg",
+      "alt": "Dahlson Semiconductor & Sensor Solutions Banner 3",
+      "title": "",
+      "subtitle": ""
+    }
+  ]
+}

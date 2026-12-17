@@ -1,0 +1,28 @@
+# Dahlson (달슨)
+
+> Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
+
+## Core Pages
+- [Home](https://dahlson-dev.github.io/): Company overview, main product lines, cross-reference preview, and FAQ.
+- [About Us](https://dahlson-dev.github.io/about.html): Capabilities, mission, target industries (Medical, Industrial, OA, Automotive, Consumer).
+- [Products Catalog](https://dahlson-dev.github.io/product.html): Full opto-electronic, ultrasonic, and semiconductor product index.
+- [Part Cross-Reference Guide](https://dahlson-dev.github.io/products/cross-reference.html): Drop-in replacements for Omron EE-SX, Panasonic PM, and Honeywell HOA optical sensors.
+- [Business Services](https://dahlson-dev.github.io/business.html): Custom Design Service (CDS), Sensor Solution Providing (SSP), OEM Packaging, Distribution & Representatives.
+- [Contact Us](https://dahlson-dev.github.io/contact.html): Engineering sales contact, Jeonju headquarters address, phone, and email.
+
+## Product Categories
+- [LEDs](https://dahlson-dev.github.io/products/leds.html) — We can provide very various LEDs with standard and unique package. Narrow wavelength sorting, mixed light source; bi-color, tri-color. (Subcategories: Plastic Package, Metal can Package, SPO2, High Power LED, COB Package)
+- [Detectors](https://dahlson-dev.github.io/products/detectors.html) — Standard photo diode, TR, InGaAs PD, Color sensor, thin film coated detector with various package and customized design. (Subcategories: Photo IC, Photo IC_Ambient Light Sensor, Photo Diode_Metal Can, Photo Transistor)
+- [Optical Sensors](https://dahlson-dev.github.io/products/optical-sensors.html) — Analog slotted switch, Digital photo-microsensor, Light curtain, UV-sensor, distance sensor are available. (Subcategories: PSD, Light Curtain, Photo Micro Sensor, Interrupter Transmissive Type, Interrupter Reflective Type, Interrupter Separate Type)
+- [Ultrasonic Sensors](https://dahlson-dev.github.io/products/ultrasonic-sensors.html) — We can provide ultrasonic sensor solution as well, it’s fully customized. Application is Medical industry. (Subcategories: Air Bubble Sensor)
+- [Sensor Modules](https://dahlson-dev.github.io/products/sensor-modules.html) — Sensor Modules (Subcategories: Scoliosis brace, RF LED controllers, Stage sensor module)
+- [Header](https://dahlson-dev.github.io/products/header.html) — We provide engineered header for lasers. We can provide customizing services as well.
+
+## Full Machine-Readable Catalog
+- [Complete Catalog & Specification Tables (llms-full.txt)](https://dahlson-dev.github.io/llms-full.txt): All product specifications, part numbers, cross-reference tables, and FAQs in one Markdown document.
+
+## Contact
+- Email: sales@dahlson.co.kr
+- Phone: +82-63-452-5357
+- Fax: +82-63-211-5357
+- Address: (54852) 407ho Jeonju Innovation Startup Hub, 67 Yusang-ro, Deokjin-gu, Jeonju-si, Jeollabuk-do, Republic of Korea.
