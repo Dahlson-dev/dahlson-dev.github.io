@@ -1,6 +1,7 @@
 # Robots & AI Search Crawler Policy for Dahlson
 User-agent: *
 Allow: /
+Disallow: /scripts/
 
 # Explicitly welcome AI search & assistant crawlers
 User-agent: OAI-SearchBot

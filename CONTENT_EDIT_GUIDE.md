@@ -67,6 +67,10 @@
 - 기본 설정에서는 `SEND` 클릭 시 방문자의 메일 앱(`mailto:sales@dahlson.co.kr`)이 열립니다.
 - 메일 앱 없이 웹에서 바로 전송되게 하려면 [Formspree](https://formspree.io) 무료 폼을 생성한 뒤 발급받은 URL(예: `https://formspree.io/f/xxxxxxxx`)을 `data/site.json`의 `contactForm.formspreeEndpoint`에 입력하면 됩니다.
 
+### (5) Google Analytics 4 (GA4) 및 Search Console 연동
+- GA4 측정 ID(`G-XXXXXXXXXX`)가 있다면 `data/site.json`의 `"ga4MeasurementId"`에 입력 후 커밋하면 전 페이지에 자동 삽입됩니다.
+- Google Search Console에서 `https://dahlson-dev.github.io/` 속성을 등록하고 `https://dahlson-dev.github.io/sitemap.xml`을 제출하면 구글 색인 반영이 빨라집니다.
+
 ---
 
 ## 4. 주의 사항

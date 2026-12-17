@@ -3,7 +3,7 @@
 > Dahlson is a South Korean semiconductor and sensor specialist supplying optical sensors, photo-microsensors, optical interrupters, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
 
 ## Core Pages
-- [Home](https://dahlson-dev.github.io/): Company overview, main product lines, cross-reference preview, and FAQ.
+- [Home](https://dahlson-dev.github.io/): Company overview, main product lines, technical cross-reference link, and FAQ.
 - [About Us](https://dahlson-dev.github.io/about.html): Capabilities, mission, target industries (Medical, Industrial, OA, Automotive, Consumer).
 - [Products Catalog](https://dahlson-dev.github.io/product.html): Full opto-electronic, ultrasonic, and semiconductor product index.
 - [Technical Cross-Reference Guide](https://dahlson-dev.github.io/products/cross-reference.html): Preliminary technical reference mapping Dahlson optical sensors to common industry sensor part numbers (for comparison only; verify datasheets prior to design-in).

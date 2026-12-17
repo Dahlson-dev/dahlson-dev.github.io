@@ -6,6 +6,8 @@
   "baseUrl": "https://dahlson-dev.github.io",
   "officialDomain": "https://www.dahlson.co.kr",
   "googleSiteVerification": "UlUopG5901V3uCWzWtWblSUX1jJAYwrilTX6OG22qaw",
+  "ga4MeasurementId": "",
+  "ogImage": "upload/slider/slider1.jpg",
   "description": "Dahlson is a South Korean semiconductor and sensor specialist supplying optical sensors, photo-microsensors, optical interrupters, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.",
   "keywords": [
     "Dahlson",

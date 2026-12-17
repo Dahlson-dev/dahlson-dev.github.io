@@ -1,18 +1,9 @@
 
-/************ Font ************/
-@import url(https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic);
-@import url(https://fonts.googleapis.com/earlyaccess/notosanskr.css); /* 일반 텍스트 */
-@import url(https://fonts.googleapis.com/earlyaccess/hanna.css); /* 헤더 텍스트 */
-@import url(https://fonts.googleapis.com/earlyaccess/jejugothic.css); /* 메뉴 텍스트 */
-@import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css); /* 아이템 텍스트 */
-@import url(https://fonts.googleapis.com/earlyaccess/nanumbrushscript.css); /* FONT */
-@import url(plugin/icon/font-awesome.min.css);
-@import url(plugin/icon/ionicons.min.css);
-
-.enFont { font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400; }
-.fontT1 { font-family: 'Hanna' , serif; }
-.fontT2 { font-family: 'Jeju Gothic', serif; }
-.fontT3 { font-family: 'Nanum Gothic Coding', serif; }
+/************ Font (loaded via <link rel="preconnect"> + display=swap in HTML) ************/
+.enFont { font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400; }
+.fontT1 { font-family: 'Noto Sans KR', 'Source Sans 3', sans-serif; }
+.fontT2 { font-family: 'Noto Sans KR', 'Source Sans 3', sans-serif; }
+.fontT3 { font-family: 'Source Sans 3', 'Noto Sans KR', sans-serif; }
 
 body { scrollbar-face-color: #f0f0f0; scrollbar-highlight-color: #ffffff; scrollbar-shadow-color: #ffffff; scrollbar-3dlight-color: #ffffff;scrollbar-arrow-color: #454545; scrollbar-track-color: #ffffff;scrollbar-darkshadow-color: #ffffff; } 
 /*********** Base ***********/
@@ -173,7 +164,7 @@ footer .addr { width:100%; }
 footer .addr ul { margin:0; }
 footer .addr li { display:inline-block; }
 footer .sTxt { color:#454545; font-weight:bold; padding-left:5px; padding-right:5px; }
-footer .fLogo { position:relative; margin-left:5px;  width:100%: } 
+footer .fLogo { position:relative; margin-left:5px; width:100%; } 
 @media only screen and (max-width:993px) { footer .fLogo { margin-bottom:30px; } footer .fLogo img { margin-left:10px; } }
 
 

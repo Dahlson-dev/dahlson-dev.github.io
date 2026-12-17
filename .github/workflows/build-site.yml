@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html about.html business.html product.html contact.html products/ llms.txt llms-full.txt robots.txt sitemap.xml
+          git add index.html about.html business.html product.html contact.html 404.html products/ llms.txt llms-full.txt robots.txt sitemap.xml
           if git diff --cached --quiet; then
             echo "No generated file changes to commit."
           else

@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-Static Site & AI-Search (GEO/AEO/SEO) Generator for Dahlson.
+Static Site, Google SEO & AI-Search (GEO/AEO) Generator for Dahlson.
 Reads editable JSON files in data/ and generates:
-  - index.html, about.html, business.html, product.html, contact.html
+  - index.html, about.html, business.html, product.html, contact.html, 404.html
   - products/<category-slug>.html & products/cross-reference.html
   - llms.txt & llms-full.txt
-  - robots.txt & sitemap.xml
+  - robots.txt & sitemap.xml (with Google Image Sitemap extension)
 Zero external dependencies (Python 3.8+ standard library only).
 """
 
 import html
 import json
-import os
+import struct
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 PRODUCTS_DIR = ROOT / "products"
+_IMG_DIM_CACHE = {}
 
 
 def load_json(name: str):
@@ -28,10 +29,70 @@ def esc(val) -> str:
     return html.escape("" if val is None else str(val), quote=True)
 
 
+def trim_meta(text: str, max_len: int = 158) -> str:
+    s = " ".join(str(text or "").split())
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    return cut + "."
+
+
+def get_image_size(rel_path: str):
+    """Pure-Python PNG/JPEG/GIF dimension reader to prevent CLS."""
+    if not rel_path:
+        return None
+    clean = rel_path.lstrip("/")
+    if clean in _IMG_DIM_CACHE:
+        return _IMG_DIM_CACHE[clean]
+    p = ROOT / Path(clean)
+    result = None
+    if p.exists() and p.is_file():
+        try:
+            data = p.read_bytes()
+            if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+                result = struct.unpack(">II", data[16:24])
+            elif data[:6] in (b"GIF87a", b"GIF89a") and len(data) >= 10:
+                result = struct.unpack("<HH", data[6:10])
+            elif data[:2] == b"\xff\xd8":
+                i, n = 2, len(data)
+                while i < n:
+                    while i < n and data[i] != 0xFF:
+                        i += 1
+                    while i < n and data[i] == 0xFF:
+                        i += 1
+                    if i >= n:
+                        break
+                    marker = data[i]
+                    i += 1
+                    if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+                        continue
+                    if i + 2 > n:
+                        break
+                    length = struct.unpack(">H", data[i : i + 2])[0]
+                    if marker in (
+                        0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                        0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
+                    ):
+                        if i + 7 <= n:
+                            h, w = struct.unpack(">HH", data[i + 3 : i + 7])
+                            result = (w, h)
+                            break
+                    i += length
+        except Exception:
+            result = None
+    _IMG_DIM_CACHE[clean] = result
+    return result
+
+
+def img_dim_attrs(rel_path: str) -> str:
+    dims = get_image_size(rel_path)
+    if dims and dims[0] > 0 and dims[1] > 0:
+        return f' width="{dims[0]}" height="{dims[1]}"'
+    return ""
+
+
 def json_ld_script(obj) -> str:
-    raw = json.dumps(obj, ensure_ascii=False, indent=2)
-    # Prevent accidental closing script tag inside JSON-LD
-    raw = raw.replace("</", "<\\/")
+    raw = json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{raw}\n</script>'
 
 
@@ -49,22 +110,43 @@ def rel_asset(prefix: str, path: str) -> str:
     return f"{prefix}{path.lstrip('/')}"
 
 
+def home_href(prefix: str) -> str:
+    return prefix if prefix else "./"
+
+
 def organization_schema(site: dict) -> dict:
     base = site["baseUrl"].rstrip("/")
     comp = site["company"]
-    return {
+    logo_dims = get_image_size("img/pLogo.png") or (532, 132)
+    org = {
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": f"{base}/#organization",
         "name": site["brandName"],
         "alternateName": site.get("brandNameKo", ""),
         "url": f"{base}/",
-        "logo": f"{base}/img/pLogo.png",
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{base}/img/pLogo.png",
+            "width": logo_dims[0],
+            "height": logo_dims[1],
+        },
         "description": site["description"],
         "foundingDate": comp.get("founded", "2016"),
         "email": comp["email"],
         "telephone": comp["phone"],
         "faxNumber": comp.get("fax", ""),
+        "areaServed": "Worldwide",
+        "knowsAbout": [
+            "Optical Sensors",
+            "Photo Micro Sensors",
+            "Optical Interrupters",
+            "Light Emitting Diodes (LEDs)",
+            "Photodetectors and Photodiodes",
+            "Ultrasonic Air Bubble Sensors",
+            "Laser Headers",
+            "Semiconductor OEM Packaging",
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": comp["streetAddress"],
@@ -83,6 +165,7 @@ def organization_schema(site: dict) -> dict:
             }
         ],
     }
+    return org
 
 
 def breadcrumb_schema(base_url: str, crumbs: list) -> dict:
@@ -110,12 +193,22 @@ def render_head(
     prefix: str = "",
     extra_css: list = None,
     extra_js: list = None,
-    og_image_rel: str = "img/pLogo.png",
+    og_image_rel: str = None,
+    preload_image_rel: str = None,
+    robots_content: str = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     schemas: list = None,
 ) -> str:
     base = site["baseUrl"].rstrip("/")
-    canonical = abs_url(base, canonical_rel)
-    og_image = abs_url(base, og_image_rel)
+    canonical = abs_url(base, canonical_rel) if canonical_rel is not None else abs_url(base, "")
+    og_rel = og_image_rel or site.get("ogImage") or "upload/slider/slider1.jpg"
+    og_image = abs_url(base, og_rel)
+    og_dims = get_image_size(og_rel)
+    og_dim_tags = ""
+    if og_dims:
+        og_dim_tags = (
+            f'    <meta property="og:image:width" content="{og_dims[0]}" />\n'
+            f'    <meta property="og:image:height" content="{og_dims[1]}" />\n'
+        )
     keywords = ", ".join(site.get("keywords", []))
     verification = site.get("googleSiteVerification", "")
     ver_tag = (
@@ -123,16 +216,35 @@ def render_head(
         if verification
         else ""
     )
+    preload_tag = (
+        f'    <link rel="preload" as="image" href="{esc(rel_asset(prefix, preload_image_rel))}" fetchpriority="high" />\n'
+        if preload_image_rel
+        else ""
+    )
+    ga4_id = (site.get("ga4MeasurementId") or "").strip()
+    ga4_block = ""
+    if ga4_id:
+        ga4_block = (
+            f'    <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4_id)}"></script>\n'
+            f"    <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config','{esc(ga4_id)}');</script>\n"
+        )
     css_links = "".join(
         f'    <link rel="stylesheet" href="{esc(prefix + c)}" />\n'
         for c in (extra_css or [])
     )
     js_links = "".join(
-        f'    <script type="text/javascript" src="{esc(prefix + j)}"></script>\n'
+        f'    <script defer src="{esc(prefix + j)}"></script>\n'
         for j in (extra_js or [])
     )
     schema_blocks = "\n".join(json_ld_script(s) for s in (schemas or []))
     root_js = f'    <script>window.DAHLSON_ROOT = "{esc(prefix)}";</script>\n'
+    canonical_tag = (
+        f'    <link rel="canonical" href="{esc(canonical)}" />\n'
+        if canonical_rel is not None
+        else ""
+    )
+    meta_desc = trim_meta(description, 158)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -141,46 +253,53 @@ def render_head(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 {ver_tag}    <title>{esc(title)}</title>
-    <meta name="description" content="{esc(description)}" />
+    <meta name="description" content="{esc(meta_desc)}" />
     <meta name="keywords" content="{esc(keywords)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="canonical" href="{esc(canonical)}" />
-    <link rel="alternate" type="text/plain" title="LLMs Summary" href="{esc(abs_url(base, 'llms.txt'))}" />
+    <meta name="author" content="{esc(site['brandName'])}" />
+    <meta name="robots" content="{esc(robots_content)}" />
+{canonical_tag}    <link rel="alternate" type="text/plain" title="LLMs Summary" href="{esc(abs_url(base, 'llms.txt'))}" />
+
+    <!-- Performance: Preconnect & LCP Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+{preload_tag}    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="{esc(site['brandName'])}" />
     <meta property="og:title" content="{esc(title)}" />
-    <meta property="og:description" content="{esc(description)}" />
+    <meta property="og:description" content="{esc(meta_desc)}" />
     <meta property="og:url" content="{esc(canonical)}" />
     <meta property="og:image" content="{esc(og_image)}" />
+{og_dim_tags}    <meta property="og:image:alt" content="{esc(title)}" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{esc(title)}" />
-    <meta name="twitter:description" content="{esc(description)}" />
+    <meta name="twitter:description" content="{esc(meta_desc)}" />
     <meta name="twitter:image" content="{esc(og_image)}" />
 
     <!-- Favicons -->
     <link rel="apple-touch-icon-precomposed" href="{esc(prefix)}ico/favicon-152x152.png" />
     <meta name="msapplication-TitleColor" content="#FFFFFF" />
     <meta name="msapplication-TitleImage" content="{esc(prefix)}ico/favicon-144x144.png" />
-    <link rel="icon" href="{esc(prefix)}ico/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{esc(prefix)}ico/favicon-32x32.png" />
     <meta name="theme-color" content="#7e308e" />
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="{esc(prefix)}materialize/css/materialize.min.css" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{esc(prefix)}css/default.css" />
     <link rel="stylesheet" href="{esc(prefix)}css/ai-enhancements.css" />
 {css_links}    <link rel="stylesheet" href="{esc(prefix)}css/plugin/icon/font-awesome.min.css" />
     <link rel="stylesheet" href="{esc(prefix)}css/plugin/icon/ionicons.min.css" />
 
-    <!-- Scripts -->
-{root_js}    <script type="text/javascript" src="{esc(prefix)}js/plugin/jquery/jquery.min.js"></script>
-    <script type="text/javascript" src="{esc(prefix)}materialize/js/materialize.min.js"></script>
-    <script type="text/javascript" src="{esc(prefix)}js/default.js"></script>
-{js_links}
+    <!-- Deferred Scripts (non-render-blocking) -->
+{root_js}    <script defer src="{esc(prefix)}js/plugin/jquery/jquery.min.js"></script>
+    <script defer src="{esc(prefix)}materialize/js/materialize.min.js"></script>
+    <script defer src="{esc(prefix)}js/default.js"></script>
+{js_links}{ga4_block}
     <!-- Structured Data (JSON-LD) -->
 {schema_blocks}
 </head>"""
@@ -188,9 +307,7 @@ def render_head(
 
 def render_header(site: dict, products: dict, active: str, prefix: str = "") -> str:
     cats = products.get("categories", [])
-    nav1 = []
-    nav2 = []
-    mob = []
+    nav1, nav2, mob = [], [], []
     for idx, cat in enumerate(cats):
         href = f"{prefix}products/{cat['slug']}.html"
         li = f'<li><a href="{esc(href)}">{esc(cat["name"])}</a></li>'
@@ -205,19 +322,24 @@ def render_header(site: dict, products: dict, active: str, prefix: str = "") -> 
             return ' class="bold active choice"' if mob_mode else ' class="active"'
         return ' class="bold"' if mob_mode else ""
 
+    h_url = home_href(prefix)
     home_cls = ' class="active"' if active == "home" else ""
-    return f"""    <header>
+    p_logo_dims = img_dim_attrs("img/pLogo.png")
+    m_logo_dims = img_dim_attrs("img/mLogo.png")
+
+    return f"""    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
         <div class="navbar-fixed">
             <nav aria-label="Main navigation">
                 <div class="nav-wrapper container">
                     <div class="hTop">
-                        <a href="{esc(prefix)}index.html" class="brand-logo hide-on-med-and-down" title="{esc(site['brandName'])} Home"><img id="pLogo" src="{esc(prefix)}img/pLogo.png" alt="{esc(site['brandName'])} Logo" /></a>
-                        <a href="{esc(prefix)}index.html" class="brand-logo hide-on-large-only" title="{esc(site['brandName'])} Home"><img id="mLogo" src="{esc(prefix)}img/mLogo.png" alt="{esc(site['brandName'])} Logo" /></a>
-                        <a href="#" data-activates="mMenu" class="button-collapse" aria-label="Open menu"><i class="ion-android-menu" style="color:#000; font-size:2rem"></i></a>
+                        <a href="{esc(h_url)}" class="brand-logo hide-on-med-and-down" title="{esc(site['brandName'])} Home"><img id="pLogo" src="{esc(prefix)}img/pLogo.png" alt="{esc(site['brandName'])} Logo"{p_logo_dims} decoding="async" /></a>
+                        <a href="{esc(h_url)}" class="brand-logo hide-on-large-only" title="{esc(site['brandName'])} Home"><img id="mLogo" src="{esc(prefix)}img/mLogo.png" alt="{esc(site['brandName'])} Logo"{m_logo_dims} decoding="async" /></a>
+                        <a href="#" data-activates="mMenu" class="button-collapse" aria-label="Open menu"><i class="ion-android-menu" style="color:#000; font-size:2rem" aria-hidden="true"></i></a>
                         <div class="headerNav hide-on-med-and-down" style="padding-left:0; float:right; margin-right:64px;">
                             <div id="topnav">
                                 <ul class="clear">
-                                    <li{home_cls} style="width:80px"><a href="{esc(prefix)}index.html" title="HOME">HOME</a></li>
+                                    <li{home_cls} style="width:80px"><a href="{esc(h_url)}" title="HOME">HOME</a></li>
                                     <li{cls("about")}><a href="{esc(prefix)}about.html" title="ABOUT US">ABOUT US</a></li>
                                     <li{cls("product")}>
                                         <a class="drop" href="{esc(prefix)}product.html" title="PRODUCT">PRODUCT</a>
@@ -248,16 +370,16 @@ def render_header(site: dict, products: dict, active: str, prefix: str = "") -> 
                         </div>
                         <div class="iconNav">
                             <div id="sBtn" class="iconBox" role="button" tabindex="0" aria-label="Search products and part numbers" title="Search products and part numbers">
-                                <span class="ion-ios-search"></span>
+                                <span class="ion-ios-search" aria-hidden="true"></span>
                                 <div class="iconTxt hide-on-med-and-down">search</div>
                             </div>
                         </div>
                     </div>
                     <ul class="side-nav" id="mMenu">
                         <li class="mHeader">
-                            <img src="{esc(prefix)}img/mLogo.png" alt="{esc(site['brandName'])} Logo" />
+                            <img src="{esc(prefix)}img/mLogo.png" alt="{esc(site['brandName'])} Logo"{m_logo_dims} decoding="async" />
                         </li>
-                        <li{cls("home", True)}><a href="{esc(prefix)}index.html" class="waves-effect waves-teal" title="Home">HOME</a></li>
+                        <li{cls("home", True)}><a href="{esc(h_url)}" class="waves-effect waves-teal" title="Home">HOME</a></li>
                         <li{cls("about", True)}><a href="{esc(prefix)}about.html" class="waves-effect waves-teal" title="About Us">ABOUT US</a></li>
                         <li class="no-padding">
                             <ul class="collapsible collapsible-accordion">
@@ -280,7 +402,7 @@ def render_header(site: dict, products: dict, active: str, prefix: str = "") -> 
         <div class="searchForm">
             <label for="s_txt" class="searchTxt">Search</label>
             <input id="s_txt" class="searchIn" type="search" placeholder="Search products or part numbers (e.g. OMP-A600, OGT-205T, LED, PSD, Ultrasonic)..." style="box-shadow:none; border:0px;" />
-            <button class="searchBtn" type="button" aria-label="Run search"><span class="ion-ios-search"></span></button>
+            <button class="searchBtn" type="button" aria-label="Run search"><span class="ion-ios-search" aria-hidden="true"></span></button>
         </div>
         <div id="searchResultsPanel" aria-live="polite"></div>
     </div>"""
@@ -295,7 +417,7 @@ def render_footer(site: dict, prefix: str = "") -> str:
                 <p style="color:#454545; font-size:13px; margin-top:0px; margin-bottom:5px; font-weight:normal;"><b>Office.</b> <a href="tel:{esc(comp['phone'])}" style="color:#454545;">{esc(comp['phone'])}</a>&nbsp;&nbsp;&nbsp;<b>Fax.</b> {esc(comp['fax'])}</p>
                 <p style="color:#454545; font-size:13px; margin-top:0px; margin-bottom:5px; font-weight:normal;"><b>E-Mail.</b> <a href="mailto:{esc(comp['email'])}" style="color:#7e308e;">{esc(comp['email'])}</a></p>
                 <div class="footer-meta-links">
-                    <a href="{esc(prefix)}products/cross-reference.html">Part Cross-Reference</a>
+                    <a href="{esc(prefix)}products/cross-reference.html">Cross-Reference Guide</a>
                     <a href="{esc(prefix)}llms.txt">llms.txt</a>
                     <a href="{esc(prefix)}llms-full.txt">llms-full.txt</a>
                     <a href="{esc(prefix)}sitemap.xml">Sitemap</a>
@@ -314,10 +436,11 @@ def render_gallery(images: list, prefix: str = "") -> str:
     figs = []
     for img in images:
         src = rel_asset(prefix, img["src"])
+        dims = img_dim_attrs(img["src"])
         alt = img.get("alt") or "Dahlson product"
         figs.append(
-            f'<figure><img class="materialboxed" src="{esc(src)}" alt="{esc(alt)}" loading="lazy" />'
-            f'<figcaption>{esc(alt)}</figcaption></figure>'
+            f'<figure><img class="materialboxed" src="{esc(src)}" alt="{esc(alt)}"{dims} loading="lazy" decoding="async" />'
+            f"<figcaption>{esc(alt)}</figcaption></figure>"
         )
     return '<div class="product-gallery">\n' + "\n".join(figs) + "\n</div>"
 
@@ -335,10 +458,12 @@ def render_spec_table(specs: dict, prefix: str = "") -> str:
         for idx, _ in enumerate(headers):
             val = str(row[idx]) if idx < len(row) else ""
             if val.startswith("img:"):
-                src = rel_asset(prefix, val[4:])
+                raw_rel = val[4:]
+                src = rel_asset(prefix, raw_rel)
+                dims = img_dim_attrs(raw_rel)
                 alt = row[0] if row else specs.get("title", "Product")
                 tds.append(
-                    f'<td><img class="materialboxed" src="{esc(src)}" alt="{esc(alt)}" loading="lazy" /></td>'
+                    f'<td><img class="materialboxed" src="{esc(src)}" alt="{esc(alt)}"{dims} loading="lazy" decoding="async" /></td>'
                 )
             elif val.startswith("file:"):
                 href = rel_asset(prefix, val[5:])
@@ -375,7 +500,7 @@ def render_product_sidebar(products: dict, current_slug: str = "", prefix: str =
         )
     xref_active = " active" if current_slug == "cross-reference" else ""
     items_html.append(
-        f'<li><a class="cat-sidebar-cat{xref_active}" href="{esc(prefix)}products/cross-reference.html">Part Cross-Reference Guide</a></li>'
+        f'<li><a class="cat-sidebar-cat{xref_active}" href="{esc(prefix)}products/cross-reference.html">Technical Cross-Reference Guide</a></li>'
     )
     return (
         '<aside class="leftBox" aria-label="Product categories">'
@@ -389,17 +514,23 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
     base = site["baseUrl"].rstrip("/")
     home = pages["home"]
     cats = [c for c in products["categories"] if c.get("visibleOnHome", True)]
+    sliders = site.get("sliders", [])
+    first_slider = sliders[0]["image"] if sliders else None
 
-    sliders_html = "\n".join(
-        f'                    <li><img src="{esc(s["image"])}" alt="{esc(s.get("alt") or site["brandName"])}" />'
-        f'<div class="caption center-align"><h3>{esc(s.get("title", ""))}</h3>'
-        f'<h5 class="light grey-text text-lighten-3">{esc(s.get("subtitle", ""))}</h5></div></li>'
-        for s in site.get("sliders", [])
-    )
+    slider_lis = []
+    for idx, s in enumerate(sliders):
+        dims = img_dim_attrs(s["image"])
+        priority = ' fetchpriority="high" decoding="async"' if idx == 0 else ' loading="lazy" decoding="async"'
+        slider_lis.append(
+            f'                    <li><img src="{esc(s["image"])}" alt="{esc(s.get("alt") or site["brandName"])}"{dims}{priority} />'
+            f'<div class="caption center-align"><h3>{esc(s.get("title", ""))}</h3>'
+            f'<h5 class="light grey-text text-lighten-3">{esc(s.get("subtitle", ""))}</h5></div></li>'
+        )
 
     product_cards = []
     for cat in cats:
         cat_url = f"products/{cat['slug']}.html"
+        dims = img_dim_attrs(cat["cardImage"])
         sub_chips = "".join(
             f'<a href="{esc(cat_url)}#{esc(sub["slug"])}">{esc(sub["name"])}</a>'
             for sub in cat.get("items", [])[:6]
@@ -409,7 +540,7 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
             f"""                    <article class="col s12 m6 l4 pBox">
                         <div class="imgBox">
                             <a href="{esc(cat_url)}" title="View {esc(cat['name'])}">
-                                <img src="{esc(cat['cardImage'])}" alt="Dahlson {esc(cat['name'])}" loading="lazy" />
+                                <img src="{esc(cat['cardImage'])}" alt="Dahlson {esc(cat['name'])}"{dims} loading="lazy" decoding="async" />
                             </a>
                         </div>
                         <h3 class="title" style="margin:0;"><a href="{esc(cat_url)}">{esc(cat['name'])}</a></h3>
@@ -420,6 +551,7 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
 
     biz_cards = []
     for b in home["businessHighlights"]:
+        dims = img_dim_attrs(b["image"])
         biz_cards.append(
             f"""                <article class="col s12 m6 l6">
                     <div class="row">
@@ -431,7 +563,7 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
                         </div>
                         <div class="col s12 m12 l6">
                             <div class="imgBox" style="background:#fff;">
-                                <img src="{esc(b['image'])}" alt="{esc(b['alt'])}" loading="lazy" />
+                                <img src="{esc(b['image'])}" alt="{esc(b['alt'])}"{dims} loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </div>
@@ -471,6 +603,7 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
                     "position": idx,
                     "name": c["name"],
                     "description": c["summary"],
+                    "image": abs_url(base, c["cardImage"]),
                     "url": abs_url(base, f"products/{c['slug']}.html"),
                 }
                 for idx, c in enumerate(cats, 1)
@@ -492,24 +625,26 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{site['brandName']} :: {site['tagline']} :: {site['subtitle']}",
-        description=site["description"],
+        title="Dahlson | Optical, Ultrasonic Sensors & Semiconductor OEM",
+        description="Dahlson supplies optical sensors, photo-microsensors, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, and OEM semiconductor packaging.",
         canonical_rel="",
         extra_css=["css/main.css"],
         extra_js=["js/main.js"],
+        og_image_rel=first_slider or site.get("ogImage"),
+        preload_image_rel=first_slider,
         schemas=schemas,
     )
     header = render_header(site, products, "home")
     footer = render_footer(site)
 
     return f"""{head}
-<body onresize="pBoxSetting()">
+<body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="sliderBox">
             <div class="slider">
                 <ul id="sliders" class="slides">
-{sliders_html}
+{chr(10).join(slider_lis)}
                 </ul>
             </div>
         </div>
@@ -575,6 +710,7 @@ def build_about(site: dict, pages: dict, products: dict) -> str:
     cap_lis = "\n".join(f"                                    <li>{esc(c)}</li>" for c in ab["capabilities"])
     mis_lis = "\n".join(f"                                    <li>{esc(m)}</li>" for m in ab["mission"])
     ind_chips = "".join(f"<span>{esc(i)}</span>" for i in ab.get("industries", []))
+    mis_dims = img_dim_attrs(ab["missionImage"])
 
     schemas = [
         organization_schema(site),
@@ -583,7 +719,7 @@ def build_about(site: dict, pages: dict, products: dict) -> str:
             "@type": "AboutPage",
             "name": f"About {site['brandName']}",
             "url": abs_url(base, "about.html"),
-            "description": ab["whoWeAre"][0],
+            "description": trim_meta(ab["whoWeAre"][0], 158),
             "mainEntity": {"@id": f"{base}/#organization"},
         },
         breadcrumb_schema(base, [("Home", ""), ("About Us", "about.html")]),
@@ -591,8 +727,8 @@ def build_about(site: dict, pages: dict, products: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{site['brandName']} :: About Us :: {site['subtitle']}",
-        description=ab["whoWeAre"][0],
+        title="About Dahlson | Opto-Electronic & Sensor Specialist Korea",
+        description="About Dahlson in Jeonju, South Korea: opto-electronic components, ultrasonic sensing, semiconductor packaging OEM, failure analysis, and reliability testing.",
         canonical_rel="about.html",
         extra_css=["css/about.css"],
         extra_js=["js/about.js"],
@@ -604,12 +740,12 @@ def build_about(site: dict, pages: dict, products: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;{esc(ab['title'])}</h1>
                 <ol class="breadcrumb">
-                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="./">HOME</a></li>
                     <li class="active">About Us</li>
                 </ol>
             </div>
@@ -635,7 +771,7 @@ def build_about(site: dict, pages: dict, products: dict) -> str:
                                 </ul>
                             </div>
                             <div class="col s12 m12 l6" style="text-align:left;">
-                                <img id="aboutMission" src="{esc(ab['missionImage'])}" style="width:100%; max-width:400px;" alt="{esc(ab['missionImageAlt'])}" loading="lazy" />
+                                <img id="aboutMission" src="{esc(ab['missionImage'])}" style="width:100%; max-width:400px;" alt="{esc(ab['missionImageAlt'])}"{mis_dims} loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </section>
@@ -666,7 +802,7 @@ def build_business(site: dict, pages: dict, products: dict) -> str:
             img_html = (
                 '<div class="oem-gallery">'
                 + "".join(
-                    f'<img class="materialboxed" src="{esc(i["src"])}" alt="{esc(i["alt"])}" loading="lazy" />'
+                    f'<img class="materialboxed" src="{esc(i["src"])}" alt="{esc(i["alt"])}"{img_dim_attrs(i["src"])} loading="lazy" decoding="async" />'
                     for i in imgs
                 )
                 + "</div>"
@@ -675,14 +811,14 @@ def build_business(site: dict, pages: dict, products: dict) -> str:
             img_html = (
                 '<div class="row" style="margin-bottom:0px; padding-top:20px;">'
                 + "".join(
-                    f'<div class="col s6 m6 l6"><img class="materialboxed" src="{esc(i["src"])}" style="width:100%;" alt="{esc(i["alt"])}" loading="lazy" /></div>'
+                    f'<div class="col s6 m6 l6"><img class="materialboxed" src="{esc(i["src"])}" style="width:100%;" alt="{esc(i["alt"])}"{img_dim_attrs(i["src"])} loading="lazy" decoding="async" /></div>'
                     for i in imgs
                 )
                 + "</div>"
             )
         elif len(imgs) == 1:
             img_html = (
-                f'<div style="padding-top:16px;"><img class="materialboxed" src="{esc(imgs[0]["src"])}" style="width:100%; max-width:480px;" alt="{esc(imgs[0]["alt"])}" loading="lazy" /></div>'
+                f'<div style="padding-top:16px;"><img class="materialboxed" src="{esc(imgs[0]["src"])}" style="width:100%; max-width:480px;" alt="{esc(imgs[0]["alt"])}"{img_dim_attrs(imgs[0]["src"])} loading="lazy" decoding="async" /></div>'
             )
         else:
             img_html = ""
@@ -719,8 +855,8 @@ def build_business(site: dict, pages: dict, products: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{site['brandName']} :: Business Services :: Custom Sensor Design & OEM Packaging",
-        description="Dahlson business services: Custom Design Service (CDS), Sensor Solution Providing (SSP), OEM Semiconductor Packaging (ISO/IATF 16949 partners), and Distribution & Technical Representation.",
+        title="Business Services | Custom Sensor Design & OEM | Dahlson",
+        description="Dahlson provides Custom Design Service (CDS), Sensor Solution Providing (SSP), ISO/IATF 16949 OEM semiconductor packaging, and technical distribution.",
         canonical_rel="business.html",
         extra_css=["css/business.css"],
         extra_js=["js/business.js"],
@@ -732,12 +868,12 @@ def build_business(site: dict, pages: dict, products: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;{esc(biz['title'])}</h1>
                 <ol class="breadcrumb">
-                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="./">HOME</a></li>
                     <li class="active">Business</li>
                 </ol>
             </div>
@@ -774,6 +910,7 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
     cards = []
     for cat in cats:
         cat_url = f"products/{cat['slug']}.html"
+        dims = img_dim_attrs(cat["cardImage"])
         sub_list = "".join(
             f'<li><a href="{esc(cat_url)}#{esc(sub["slug"])}" style="color:#7e308e;">{esc(sub["name"])}</a></li>'
             for sub in cat.get("items", [])
@@ -784,7 +921,7 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
                             <div class="row" style="margin-bottom:0;">
                                 <div class="col s12 m4 l4">
                                     <a href="{esc(cat_url)}">
-                                        <img src="{esc(cat['cardImage'])}" alt="Dahlson {esc(cat['name'])}" style="width:100%; max-height:170px; object-fit:contain; background:#f8f6fa; padding:10px; border:1px solid #eee; border-radius:4px;" loading="lazy" />
+                                        <img src="{esc(cat['cardImage'])}" alt="Dahlson {esc(cat['name'])}"{dims} style="width:100%; max-height:170px; object-fit:contain; background:#f8f6fa; padding:10px; border:1px solid #eee; border-radius:4px;" loading="lazy" decoding="async" />
                                     </a>
                                 </div>
                                 <div class="col s12 m8 l8">
@@ -812,6 +949,8 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
                         "@type": "ListItem",
                         "position": idx,
                         "name": c["name"],
+                        "description": c["summary"],
+                        "image": abs_url(base, c["cardImage"]),
                         "url": abs_url(base, f"products/{c['slug']}.html"),
                     }
                     for idx, c in enumerate(cats, 1)
@@ -823,8 +962,8 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{site['brandName']} :: Products :: LEDs, Detectors, Optical & Ultrasonic Sensors",
-        description="Explore Dahlson semiconductor and sensor products: LEDs, Photodetectors, Photo Micro Sensors, Optical Interrupters, PSD, Light Curtains, Ultrasonic Air-Bubble Sensors, Sensor Modules, and Laser Headers.",
+        title="Sensor & LED Product Catalog | Dahlson Semiconductor",
+        description="Explore Dahlson's catalog: LEDs, photodetectors, photo-microsensors, optical interrupters, PSD, light curtains, ultrasonic sensors, modules, and laser headers.",
         canonical_rel="product.html",
         extra_css=["css/product.css"],
         extra_js=["js/product.js"],
@@ -836,12 +975,12 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;Products</h1>
                 <ol class="breadcrumb">
-                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="./">HOME</a></li>
                     <li class="active">PRODUCT</li>
                 </ol>
             </div>
@@ -876,18 +1015,6 @@ def build_category_page(site: dict, products: dict, cat: dict) -> str:
     prefix = "../"
     sidebar = render_product_sidebar(products, current_slug=cat["slug"], prefix=prefix)
 
-    # Collect all model numbers for structured data
-    model_names = []
-    if cat.get("specs") and cat["specs"].get("rows"):
-        for r in cat["specs"]["rows"]:
-            if r and r[0]:
-                model_names.append(r[0])
-    for item in cat.get("items", []):
-        if item.get("specs") and item["specs"].get("rows"):
-            for r in item["specs"]["rows"]:
-                if r and r[0]:
-                    model_names.append(r[0])
-
     sub_sections = []
     for item in cat.get("items", []):
         desc_html = (
@@ -909,44 +1036,37 @@ def build_category_page(site: dict, products: dict, cat: dict) -> str:
     cat_gal = render_gallery(cat.get("images", []), prefix=prefix)
     cat_tbl = render_spec_table(cat.get("specs"), prefix=prefix)
 
-    # Build rich description for SEO/AI
     sub_names = ", ".join(i["name"] for i in cat.get("items", []))
-    meta_desc = f"Dahlson {cat['name']}: {cat['summary']}"
+    raw_desc = f"Dahlson {cat['name']}: {cat['summary']}"
     if sub_names:
-        meta_desc += f" Includes {sub_names}."
-    meta_desc = meta_desc[:260]
+        raw_desc += f" Includes {sub_names}."
+    if len(raw_desc) < 120:
+        raw_desc += " View specifications, technical drawings, and request engineering samples from Dahlson in Korea."
+    meta_desc = trim_meta(raw_desc, 158)
 
+    # Google Rich Results safe ItemList (avoids Product without retail price/offers error)
     item_list_elements = []
-    pos = 1
-    for item in cat.get("items", []):
-        item_list_elements.append(
-            {
-                "@type": "ListItem",
-                "position": pos,
-                "item": {
-                    "@type": "Product",
-                    "name": f"{site['brandName']} {cat['name']} — {item['name']}",
-                    "category": cat["name"],
-                    "brand": {"@type": "Brand", "name": site["brandName"]},
-                    "description": item.get("description") or cat["summary"],
-                    "url": abs_url(base, f"products/{cat['slug']}.html#{item['slug']}"),
-                },
-            }
-        )
-        pos += 1
+    for pos, item in enumerate(cat.get("items", []), 1):
+        el = {
+            "@type": "ListItem",
+            "position": pos,
+            "name": f"{site['brandName']} {cat['name']} — {item['name']}",
+            "description": trim_meta(item.get("description") or cat["summary"], 180),
+            "url": abs_url(base, f"products/{cat['slug']}.html#{item['slug']}"),
+        }
+        if item.get("images"):
+            el["image"] = abs_url(base, item["images"][0]["src"])
+        item_list_elements.append(el)
+
     if not item_list_elements:
         item_list_elements.append(
             {
                 "@type": "ListItem",
                 "position": 1,
-                "item": {
-                    "@type": "Product",
-                    "name": f"{site['brandName']} {cat['name']}",
-                    "category": cat["name"],
-                    "brand": {"@type": "Brand", "name": site["brandName"]},
-                    "description": cat.get("description") or cat["summary"],
-                    "url": abs_url(base, f"products/{cat['slug']}.html"),
-                },
+                "name": f"{site['brandName']} {cat['name']}",
+                "description": trim_meta(cat.get("description") or cat["summary"], 180),
+                "image": abs_url(base, cat["cardImage"]),
+                "url": abs_url(base, f"products/{cat['slug']}.html"),
             }
         )
 
@@ -977,12 +1097,12 @@ def build_category_page(site: dict, products: dict, cat: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{cat['name']} :: {site['brandName']} Semiconductor & Sensor Products",
+        title=f"{cat['name']} | Dahlson Semiconductor & Sensor Catalog",
         description=meta_desc,
         canonical_rel=f"products/{cat['slug']}.html",
         prefix=prefix,
         extra_css=["css/product.css"],
-        og_image_rel=cat.get("cardImage") or "img/pLogo.png",
+        og_image_rel=cat.get("cardImage") or site.get("ogImage"),
         schemas=schemas,
     )
     header = render_header(site, products, "product", prefix=prefix)
@@ -999,12 +1119,12 @@ def build_category_page(site: dict, products: dict, cat: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;{esc(cat['name'])}</h1>
                 <ol class="breadcrumb">
-                    <li><a href="../index.html">HOME</a></li>
+                    <li><a href="../">HOME</a></li>
                     <li><a href="../product.html">PRODUCT</a></li>
                     <li class="active">{esc(cat['name'])}</li>
                 </ol>
@@ -1079,7 +1199,7 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
             "@type": "WebPage",
             "name": xref["title"],
             "url": abs_url(base, "products/cross-reference.html"),
-            "description": xref["description"],
+            "description": trim_meta(xref["description"], 158),
         },
         breadcrumb_schema(
             base,
@@ -1093,8 +1213,8 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{xref['title']} :: {site['brandName']}",
-        description=xref["description"],
+        title="Optical Sensor Technical Cross-Reference Guide | Dahlson",
+        description="Preliminary technical cross-reference guide for Dahlson optical sensors and photo-microsensors, with filterable model comparison and datasheet inquiry support.",
         canonical_rel="products/cross-reference.html",
         prefix=prefix,
         extra_css=["css/product.css"],
@@ -1106,12 +1226,12 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;Technical Cross-Reference Guide</h1>
                 <ol class="breadcrumb">
-                    <li><a href="../index.html">HOME</a></li>
+                    <li><a href="../">HOME</a></li>
                     <li><a href="../product.html">PRODUCT</a></li>
                     <li class="active">Cross-Reference</li>
                 </ol>
@@ -1177,7 +1297,7 @@ def build_contact(site: dict, pages: dict, products: dict) -> str:
             "@type": "ContactPage",
             "name": f"Contact {site['brandName']}",
             "url": abs_url(base, "contact.html"),
-            "description": ct["intro"],
+            "description": trim_meta(ct["intro"], 158),
             "mainEntity": {"@id": f"{base}/#organization"},
         },
         breadcrumb_schema(base, [("Home", ""), ("Contact Us", "contact.html")]),
@@ -1185,8 +1305,8 @@ def build_contact(site: dict, pages: dict, products: dict) -> str:
 
     head = render_head(
         site,
-        title=f"{site['brandName']} :: Contact Us :: Sales & Technical Support",
-        description=f"Contact Dahlson in Jeonju, Republic of Korea for optical sensors, LEDs, photodetectors, ultrasonic sensors, samples, and OEM inquiries. Email: {comp['email']}, Tel: {comp['phone']}.",
+        title="Contact Dahlson | Sensor Samples, Datasheets & Sales",
+        description=f"Contact Dahlson in Jeonju, South Korea for optical and ultrasonic sensor samples, datasheets, cross-references, and OEM quotes. Email: {comp['email']}.",
         canonical_rel="contact.html",
         extra_css=["css/contact.css"],
         extra_js=["js/contact.js"],
@@ -1198,12 +1318,12 @@ def build_contact(site: dict, pages: dict, products: dict) -> str:
     return f"""{head}
 <body>
 {header}
-    <main>
+    <main id="main-content">
         <div class="mainHeader">
             <div class="container">
                 <h1 class="title fontT3"><span class="line"></span>&nbsp;{esc(ct['title'])}</h1>
                 <ol class="breadcrumb">
-                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="./">HOME</a></li>
                     <li class="active">CONTACT US</li>
                 </ol>
             </div>
@@ -1273,7 +1393,7 @@ def build_contact(site: dict, pages: dict, products: dict) -> str:
                                 <div class="col s12 m12 l12" style="text-align:right; margin-top:20px;">
                                     <button class="btn waves-effect waves-light" type="submit" name="action">
                                         SEND
-                                        <i class="material-icons right">send</i>
+                                        <i class="material-icons right" aria-hidden="true">send</i>
                                     </button>
                                 </div>
                             </div>
@@ -1283,6 +1403,47 @@ def build_contact(site: dict, pages: dict, products: dict) -> str:
                 </div>
             </div>
         </div>
+    </main>
+{footer}
+</body>
+</html>
+"""
+
+
+def build_404(site: dict, products: dict) -> str:
+    head = render_head(
+        site,
+        title="Page Not Found (404) | Dahlson",
+        description="The requested page could not be found on Dahlson. Explore our optical sensors, LEDs, photodetectors, ultrasonic sensors, or contact our sales team.",
+        canonical_rel=None,
+        robots_content="noindex, follow",
+        schemas=[organization_schema(site)],
+    )
+    header = render_header(site, products, "")
+    footer = render_footer(site)
+    cat_links = "".join(
+        f'<a href="products/{esc(c["slug"])}.html" class="spec-file-link" style="margin:4px;">{esc(c["name"])}</a>'
+        for c in products["categories"]
+    )
+    return f"""{head}
+<body>
+{header}
+    <main id="main-content">
+        <section class="old" style="padding:70px 0;">
+            <div class="container" style="text-align:center; max-width:720px;">
+                <h1 style="font-size:48px; font-weight:700; color:#7e308e; margin:0 0 12px 0;">404</h1>
+                <h2 style="font-size:22px; margin:0 0 14px 0; color:#2c1e33;">Page Not Found</h2>
+                <p style="text-align:center; font-size:15px; color:#555; margin-bottom:24px;">
+                    The page you requested may have been moved or updated. Use the links below or the search icon above to find Dahlson products and specifications.
+                </p>
+                <div style="margin-bottom:24px;">
+                    <a href="./" class="btn" style="background:#7e308e; margin:4px;">Back to Home</a>
+                    <a href="product.html" class="btn" style="background:#555; margin:4px;">Product Catalog</a>
+                    <a href="contact.html" class="btn" style="background:#555; margin:4px;">Contact Us</a>
+                </div>
+                <div style="margin-top:16px;">{cat_links}</div>
+            </div>
+        </section>
     </main>
 {footer}
 </body>
@@ -1321,7 +1482,7 @@ def build_llms_txt(site: dict, pages: dict, products: dict, xref: dict) -> str:
         f"> {site['description']}",
         "",
         "## Core Pages",
-        f"- [Home]({base}/): Company overview, main product lines, cross-reference preview, and FAQ.",
+        f"- [Home]({base}/): Company overview, main product lines, technical cross-reference link, and FAQ.",
         f"- [About Us]({base}/about.html): Capabilities, mission, target industries (Medical, Industrial, OA, Automotive, Consumer).",
         f"- [Products Catalog]({base}/product.html): Full opto-electronic, ultrasonic, and semiconductor product index.",
         f"- [Technical Cross-Reference Guide]({base}/products/cross-reference.html): Preliminary technical reference mapping Dahlson optical sensors to common industry sensor part numbers (for comparison only; verify datasheets prior to design-in).",
@@ -1440,6 +1601,7 @@ def build_robots_txt(site: dict) -> str:
     return f"""# Robots & AI Search Crawler Policy for {site['brandName']}
 User-agent: *
 Allow: /
+Disallow: /scripts/
 
 # Explicitly welcome AI search & assistant crawlers
 User-agent: OAI-SearchBot
@@ -1471,31 +1633,64 @@ Sitemap: {base}/sitemap.xml
 """
 
 
-def build_sitemap_xml(site: dict, products: dict) -> str:
+def build_sitemap_xml(site: dict, pages: dict, products: dict) -> str:
+    """Google-compliant XML Sitemap with Image Sitemap extension (HTML pages only)."""
     base = site["baseUrl"].rstrip("/")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = [
-        ("", "1.0", "weekly"),
-        ("about.html", "0.8", "monthly"),
-        ("product.html", "0.9", "weekly"),
-        ("products/cross-reference.html", "0.9", "weekly"),
-        ("business.html", "0.8", "monthly"),
-        ("contact.html", "0.8", "monthly"),
-        ("llms.txt", "0.7", "weekly"),
-        ("llms-full.txt", "0.7", "weekly"),
-    ]
-    for cat in products["categories"]:
-        urls.append((f"products/{cat['slug']}.html", "0.9", "weekly"))
 
-    entries = "\n".join(
-        f"  <url><loc>{esc(abs_url(base, rel))}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
-        for rel, prio, freq in urls
+    home_imgs = [(s["image"], s.get("alt") or site["brandName"]) for s in site.get("sliders", [])]
+    biz_imgs = [
+        (im["src"], im["alt"])
+        for svc in pages["business"]["services"]
+        for im in svc.get("images", [])
+    ]
+
+    entries = [
+        ("", "1.0", "weekly", home_imgs),
+        ("about.html", "0.8", "monthly", [(pages["about"]["missionImage"], pages["about"]["missionImageAlt"])]),
+        ("product.html", "0.9", "weekly", [(c["cardImage"], f"Dahlson {c['name']}") for c in products["categories"]]),
+        ("products/cross-reference.html", "0.9", "weekly", []),
+        ("business.html", "0.8", "monthly", biz_imgs),
+        ("contact.html", "0.8", "monthly", []),
+    ]
+
+    for cat in products["categories"]:
+        cat_imgs = [(cat["cardImage"], f"Dahlson {cat['name']}")]
+        for im in cat.get("images", [])[:6]:
+            cat_imgs.append((im["src"], im.get("alt") or f"Dahlson {cat['name']}"))
+        for item in cat.get("items", []):
+            for im in item.get("images", [])[:2]:
+                cat_imgs.append((im["src"], im.get("alt") or f"Dahlson {item['name']}"))
+        # Deduplicate while preserving order
+        seen = set()
+        uniq_imgs = []
+        for src, title in cat_imgs:
+            if src and src not in seen:
+                seen.add(src)
+                uniq_imgs.append((src, title))
+        entries.append((f"products/{cat['slug']}.html", "0.9", "weekly", uniq_imgs[:12]))
+
+    xml_urls = []
+    for rel, prio, freq, imgs in entries:
+        img_xml = "".join(
+            f"\n    <image:image><image:loc>{esc(abs_url(base, src))}</image:loc>"
+            f"<image:title>{esc(title)}</image:title></image:image>"
+            for src, title in imgs
+        )
+        xml_urls.append(
+            f"  <url>\n    <loc>{esc(abs_url(base, rel))}</loc>\n"
+            f"    <lastmod>{today}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>{img_xml}\n  </url>"
+        )
+
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(xml_urls)
+        + "\n</urlset>\n"
     )
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{entries}
-</urlset>
-"""
 
 
 def main():
@@ -1506,7 +1701,6 @@ def main():
 
     PRODUCTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Clean stale generated category html files
     expected_product_files = {f"{c['slug']}.html" for c in products["categories"]} | {"cross-reference.html"}
     for existing in PRODUCTS_DIR.glob("*.html"):
         if existing.name not in expected_product_files:
@@ -1518,11 +1712,12 @@ def main():
         ROOT / "business.html": build_business(site, pages, products),
         ROOT / "product.html": build_product_hub(site, products, xref),
         ROOT / "contact.html": build_contact(site, pages, products),
+        ROOT / "404.html": build_404(site, products),
         PRODUCTS_DIR / "cross-reference.html": build_cross_reference_page(site, products, xref),
         ROOT / "llms.txt": build_llms_txt(site, pages, products, xref),
         ROOT / "llms-full.txt": build_llms_full_txt(site, pages, products, xref),
         ROOT / "robots.txt": build_robots_txt(site),
-        ROOT / "sitemap.xml": build_sitemap_xml(site, products),
+        ROOT / "sitemap.xml": build_sitemap_xml(site, pages, products),
     }
 
     for cat in products["categories"]:

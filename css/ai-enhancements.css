@@ -1,5 +1,31 @@
 /* Dahlson AI-Search & Static UX Enhancements */
 
+/* Accessibility skip-link for keyboard & Lighthouse */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #7e308e;
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 9999;
+  font-weight: 600;
+  font-size: 14px;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 4px;
+}
+
+/* Preserve aspect ratios when width/height attributes are present */
+img {
+  height: auto;
+}
+#pLogo, #mLogo {
+  height: auto;
+}
+
 .hero-summary {
   background: linear-gradient(135deg, #faf7fb 0%, #ffffff 100%);
   border-top: 1px solid #ece3ef;
