@@ -1,6 +1,7 @@
 {
-  "title": "Optical Sensor Cross-Reference & Replacement Guide",
-  "description": "Dahlson optical sensors and photo-microsensors compatible with common Omron (EE-SX series), Panasonic (PM series), and Honeywell (HOA series) part numbers.",
+  "title": "Optical Sensor Technical Cross-Reference Guide",
+  "description": "Technical reference listing Dahlson optical sensors and photo-microsensors alongside commonly referenced industry part numbers for preliminary alternative selection. Functional, electrical, and mechanical equivalence must be verified with official datasheets and evaluation samples.",
+  "disclaimer": "Trademark & Technical Disclaimer: All third-party company names, trademarks, and part numbers listed on this page are the property of their respective owners and are used strictly for descriptive technical cross-reference purposes. Dahlson is an independent manufacturer and is not affiliated with, sponsored by, authorized by, or endorsed by any third-party brand mentioned. Listed Dahlson models are suggested as preliminary functional alternatives only and are not guaranteed to be exact drop-in replacements in every application. Customers are solely responsible for verifying electrical ratings, mechanical dimensions, pinouts, environmental ratings, and safety certifications using official datasheets and samples prior to design-in or mass production.",
   "entries": [
     {
       "dahlsonPart": "DST153-51LA",

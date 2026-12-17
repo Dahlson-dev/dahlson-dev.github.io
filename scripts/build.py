@@ -279,7 +279,7 @@ def render_header(site: dict, products: dict, active: str, prefix: str = "") -> 
     <div id="searchBox" role="search" aria-label="Product and Part Number Search">
         <div class="searchForm">
             <label for="s_txt" class="searchTxt">Search</label>
-            <input id="s_txt" class="searchIn" type="search" placeholder="Search part number (e.g. OMP-A600, EE-SX670, HOA890, LED, PSD)..." style="box-shadow:none; border:0px;" />
+            <input id="s_txt" class="searchIn" type="search" placeholder="Search products or part numbers (e.g. OMP-A600, OGT-205T, LED, PSD, Ultrasonic)..." style="box-shadow:none; border:0px;" />
             <button class="searchBtn" type="button" aria-label="Run search"><span class="ion-ios-search"></span></button>
         </div>
         <div id="searchResultsPanel" aria-live="polite"></div>
@@ -438,15 +438,6 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
                 </article>"""
         )
 
-    xref_preview_rows = []
-    for entry in xref["entries"][:6]:
-        chips = "".join(f'<span class="part-chip">{esc(r)}</span>' for r in entry["replaces"][:5])
-        more = f' <span style="font-size:12px; color:#666;">+{len(entry["replaces"]) - 5} more</span>' if len(entry["replaces"]) > 5 else ""
-        xref_preview_rows.append(
-            f'<tr><td><strong><a href="products/cross-reference.html?q={esc(entry["dahlsonPart"])}" style="color:#7e308e;">{esc(entry["dahlsonPart"])}</a></strong></td>'
-            f'<td>{esc(entry["category"])}</td><td>{esc(entry["compatibleBrands"])}</td><td>{chips}{more}</td></tr>'
-        )
-
     faq_items = "\n".join(
         f"""                    <details>
                         <summary>{esc(f['question'])}</summary>
@@ -548,25 +539,13 @@ def build_index(site: dict, pages: dict, products: dict, xref: dict) -> str:
 
         <section class="old mainBox" aria-labelledby="home-xref-heading">
             <div class="container">
-                <h2 id="home-xref-heading"><span style="font-size:28px; color:#7e308e">C</span>ross-Reference Guide</h2>
-                <p style="font-size:14px; color:#4a4a4a; margin:12px 0 14px 0;">
-                    {esc(xref['description'])}
-                    <a href="products/cross-reference.html" style="color:#7e308e; font-weight:600; margin-left:6px;">View all {len(xref['entries'])} replacement models &rarr;</a>
-                </p>
-                <div class="spec-table-wrap">
-                    <table class="spec-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Dahlson Part No.</th>
-                                <th scope="col">Sensor Type</th>
-                                <th scope="col">Compatible Brands</th>
-                                <th scope="col">Replaceable Part Numbers</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {"".join(xref_preview_rows)}
-                        </tbody>
-                    </table>
+                <h2 id="home-xref-heading"><span style="font-size:28px; color:#7e308e">T</span>echnical Cross-Reference</h2>
+                <div style="background:#faf7fb; border:1px solid #e6d8ec; border-radius:4px; padding:18px 20px; margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+                    <p style="font-size:14px; color:#4a4a4a; margin:0; max-width:740px; line-height:1.6;">
+                        Looking for functional alternatives to standard industrial photo-microsensors or transmissive optical interrupters?
+                        Browse our preliminary <strong>Technical Cross-Reference Guide</strong> covering {len(xref['entries'])} Dahlson sensor models, or contact our engineering team for datasheet and pinout verification.
+                    </p>
+                    <a href="products/cross-reference.html" class="spec-file-link">Open Cross-Reference Guide &rarr;</a>
                 </div>
             </div>
         </section>
@@ -877,7 +856,7 @@ def build_product_hub(site: dict, products: dict, xref: dict) -> str:
                         <div class="dBox">
                             <div id="dynamicDetail" style="display:none;"></div>
                             <div id="catalogOverview">
-                                <p class="product-desc">Browse our complete opto-electronic, ultrasonic, and semiconductor sensor lineup. Looking for an Omron, Panasonic, or Honeywell sensor replacement? Check our <a href="products/cross-reference.html" style="color:#7e308e; font-weight:600;">Part Cross-Reference Guide ({len(xref['entries'])} models)</a>.</p>
+                                <p class="product-desc">Browse our complete opto-electronic, ultrasonic, and semiconductor sensor lineup. For preliminary alternative part comparisons, see our <a href="products/cross-reference.html" style="color:#7e308e; font-weight:600;">Technical Cross-Reference Guide ({len(xref['entries'])} models)</a>.</p>
 {chr(10).join(cards)}
                             </div>
                         </div>
@@ -1084,6 +1063,15 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
             </tr>"""
         )
 
+    disclaimer_text = xref.get("disclaimer", "")
+    disclaimer_box = (
+        f'<aside aria-label="Trademark and technical disclaimer" style="background:#f9f7fa; border-left:4px solid #7e308e; border-top:1px solid #e7deeb; border-right:1px solid #e7deeb; border-bottom:1px solid #e7deeb; padding:14px 16px; border-radius:4px; margin:14px 0 18px 0; font-size:12.5px; line-height:1.65; color:#4a4a4a;">'
+        f"{esc(disclaimer_text)}"
+        f"</aside>"
+        if disclaimer_text
+        else ""
+    )
+
     schemas = [
         organization_schema(site),
         {
@@ -1092,34 +1080,13 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
             "name": xref["title"],
             "url": abs_url(base, "products/cross-reference.html"),
             "description": xref["description"],
-            "mainEntity": {
-                "@type": "ItemList",
-                "name": xref["title"],
-                "numberOfItems": len(xref["entries"]),
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": idx,
-                        "item": {
-                            "@type": "Product",
-                            "name": f"{site['brandName']} {e['dahlsonPart']}",
-                            "mpn": e["dahlsonPart"],
-                            "category": e["category"],
-                            "brand": {"@type": "Brand", "name": site["brandName"]},
-                            "description": f"Compatible replacement for {e['compatibleBrands']}: {', '.join(e['replaces'])}",
-                            "url": abs_url(base, f"products/cross-reference.html?q={e['dahlsonPart']}"),
-                        },
-                    }
-                    for idx, e in enumerate(xref["entries"], 1)
-                ],
-            },
         },
         breadcrumb_schema(
             base,
             [
                 ("Home", ""),
                 ("Products", "product.html"),
-                ("Part Cross-Reference Guide", "products/cross-reference.html"),
+                ("Technical Cross-Reference Guide", "products/cross-reference.html"),
             ],
         ),
     ]
@@ -1142,7 +1109,7 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
     <main>
         <div class="mainHeader">
             <div class="container">
-                <h1 class="title fontT3"><span class="line"></span>&nbsp;Part Cross-Reference Guide</h1>
+                <h1 class="title fontT3"><span class="line"></span>&nbsp;Technical Cross-Reference Guide</h1>
                 <ol class="breadcrumb">
                     <li><a href="../index.html">HOME</a></li>
                     <li><a href="../product.html">PRODUCT</a></li>
@@ -1160,19 +1127,20 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
                         <article class="dBox">
                             <h2>{esc(xref['title'])}</h2>
                             <p class="product-desc">{esc(xref['description'])}</p>
+                            {disclaimer_box}
                             <div class="xref-filter-bar">
-                                <input id="xrefFilterInput" type="search" aria-label="Filter cross-reference table" placeholder="Filter by Dahlson, Omron (EE-SX), Panasonic (PM-), or Honeywell (HOA) part no..." />
+                                <input id="xrefFilterInput" type="search" aria-label="Filter cross-reference table" placeholder="Filter by Dahlson part number or reference part number..." />
                                 <span id="xrefMatchCount" style="font-size:13px; color:#666;">{len(xref['entries'])} matching part(s)</span>
                             </div>
                             <div class="spec-table-wrap">
                                 <table id="xrefTable" class="spec-table">
-                                    <caption>Dahlson Optical Sensor Replacement Cross-Reference Table</caption>
+                                    <caption>Dahlson Optical Sensor Preliminary Technical Cross-Reference Table</caption>
                                     <thead>
                                         <tr>
                                             <th scope="col">Dahlson Part No.</th>
-                                            <th scope="col">Category</th>
-                                            <th scope="col">Compatible Brands</th>
-                                            <th scope="col">Replaceable Part Numbers</th>
+                                            <th scope="col">Sensor Category</th>
+                                            <th scope="col">Reference Brand</th>
+                                            <th scope="col">Reference Part Numbers (Preliminary)</th>
                                             <th scope="col">Detail</th>
                                         </tr>
                                     </thead>
@@ -1181,9 +1149,9 @@ def build_cross_reference_page(site: dict, products: dict, xref: dict) -> str:
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="font-size:13px; color:#555;">
-                                Note: Please verify pinout, voltage, and mechanical dimensions with our engineering team before final design-in.
-                                Request samples or full datasheets at <a href="mailto:{esc(site['company']['email'])}" style="color:#7e308e; font-weight:600;">{esc(site['company']['email'])}</a>.
+                            <p style="font-size:13px; color:#555; line-height:1.6;">
+                                All listed references are for preliminary engineering comparison only. Before design-in, please verify pinout, voltage, optical characteristics, mechanical dimensions, and certifications with our engineering team.
+                                Request official datasheets or evaluation samples at <a href="mailto:{esc(site['company']['email'])}" style="color:#7e308e; font-weight:600;">{esc(site['company']['email'])}</a>.
                             </p>
                         </article>
                     </div>
@@ -1356,7 +1324,7 @@ def build_llms_txt(site: dict, pages: dict, products: dict, xref: dict) -> str:
         f"- [Home]({base}/): Company overview, main product lines, cross-reference preview, and FAQ.",
         f"- [About Us]({base}/about.html): Capabilities, mission, target industries (Medical, Industrial, OA, Automotive, Consumer).",
         f"- [Products Catalog]({base}/product.html): Full opto-electronic, ultrasonic, and semiconductor product index.",
-        f"- [Part Cross-Reference Guide]({base}/products/cross-reference.html): Drop-in replacements for Omron EE-SX, Panasonic PM, and Honeywell HOA optical sensors.",
+        f"- [Technical Cross-Reference Guide]({base}/products/cross-reference.html): Preliminary technical reference mapping Dahlson optical sensors to common industry sensor part numbers (for comparison only; verify datasheets prior to design-in).",
         f"- [Business Services]({base}/business.html): Custom Design Service (CDS), Sensor Solution Providing (SSP), OEM Packaging, Distribution & Representatives.",
         f"- [Contact Us]({base}/contact.html): Engineering sales contact, Jeonju headquarters address, phone, and email.",
         "",
@@ -1445,7 +1413,10 @@ def build_llms_full_txt(site: dict, pages: dict, products: dict, xref: dict) -> 
     lines.append(f"## {xref['title']} ({base}/products/cross-reference.html)")
     lines.append(xref["description"])
     lines.append("")
-    lines.append("| Dahlson Part No. | Category | Compatible Brands | Replaceable Part Numbers |")
+    if xref.get("disclaimer"):
+        lines.append(f"> {xref['disclaimer']}")
+        lines.append("")
+    lines.append("| Dahlson Part No. | Sensor Category | Reference Brand | Reference Part Numbers (Preliminary) |")
     lines.append("| --- | --- | --- | --- |")
     for e in xref["entries"]:
         reps = ", ".join(e["replaces"])

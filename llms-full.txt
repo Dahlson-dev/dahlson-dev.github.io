@@ -1,6 +1,6 @@
 # Dahlson (달슨) — Complete Company & Product Reference
 
-> Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
+> Dahlson is a South Korean semiconductor and sensor specialist supplying optical sensors, photo-microsensors, optical interrupters, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
 
 - Website: https://dahlson-dev.github.io/
 - Email: sales@dahlson.co.kr
@@ -356,10 +356,12 @@ We can provide customizing services as well.
 
 ---
 
-## Optical Sensor Cross-Reference & Replacement Guide (https://dahlson-dev.github.io/products/cross-reference.html)
-Dahlson optical sensors and photo-microsensors compatible with common Omron (EE-SX series), Panasonic (PM series), and Honeywell (HOA series) part numbers.
+## Optical Sensor Technical Cross-Reference Guide (https://dahlson-dev.github.io/products/cross-reference.html)
+Technical reference listing Dahlson optical sensors and photo-microsensors alongside commonly referenced industry part numbers for preliminary alternative selection. Functional, electrical, and mechanical equivalence must be verified with official datasheets and evaluation samples.
 
-| Dahlson Part No. | Category | Compatible Brands | Replaceable Part Numbers |
+> Trademark & Technical Disclaimer: All third-party company names, trademarks, and part numbers listed on this page are the property of their respective owners and are used strictly for descriptive technical cross-reference purposes. Dahlson is an independent manufacturer and is not affiliated with, sponsored by, authorized by, or endorsed by any third-party brand mentioned. Listed Dahlson models are suggested as preliminary functional alternatives only and are not guaranteed to be exact drop-in replacements in every application. Customers are solely responsible for verifying electrical ratings, mechanical dimensions, pinouts, environmental ratings, and safety certifications using official datasheets and samples prior to design-in or mass production.
+
+| Dahlson Part No. | Sensor Category | Reference Brand | Reference Part Numbers (Preliminary) |
 | --- | --- | --- | --- |
 | DST153-51LA | Optical Interrupter (Transmissive) | Honeywell | HOA890, HOA880, HOA890-L51, HOA890-L55, HOA890-T51, HOA890-T55, HOA890-N51, HOA890-P51, HOA890-P55, HOA880-L51, HOA880-L55, HOA880-T51, HOA880-T55, HOA880-N51, HOA880-P51, HOA880-P55 |
 | OGT-205T | Optical Interrupter (Transmissive) | Honeywell | HOA0825, HOA0825-001, HOA0825-002, HOA0825-003, HOA0825-004 |
@@ -386,8 +388,8 @@ Dahlson optical sensors and photo-microsensors compatible with common Omron (EE-
 ### What products does Dahlson manufacture and supply?
 Dahlson supplies opto-electronic and ultrasonic sensing components including LEDs (Plastic, Metal Can, SpO2 multi-emitters, High Power RGB projector LEDs, COB), Photodetectors (Photo IC, Ambient Light Sensors, Metal Can Photodiodes, Phototransistors), Optical Sensors (Photo Micro Sensors, Transmissive/Reflective/Separate Interrupters, PSD distance sensors, Light Curtains), Ultrasonic Air-Bubble Sensors, Custom Sensor Modules, and Engineered Laser Headers.
 
-### Does Dahlson offer drop-in replacements for Omron EE-SX, Panasonic PM, or Honeywell HOA optical sensors?
-Yes. Dahlson OMP-A500/A600/A610 series photo-microsensors are designed as replacements for Panasonic PM-24/44/54 series and Omron EE-SX670/470/950 series. Dahlson DST153-51LA replaces Honeywell HOA880/HOA890 series, and OGT-205T replaces Honeywell HOA0825 series. See the Part Cross-Reference Guide on our Product page.
+### Does Dahlson provide cross-reference support for standard industrial optical sensors?
+Yes. Dahlson supplies photo-microsensors (OMP-A500, OMP-A600, and OMP-A610 series) and transmissive optical interrupters (DST153-51LA, OGT-205T) as functional alternatives for common industrial sensor form factors. Review our Technical Cross-Reference Guide for preliminary reference mappings and contact our engineering team to verify electrical, mechanical, and pinout compatibility for your application.
 
 ### Can Dahlson customize optical or ultrasonic sensors for medical and industrial applications?
 Yes. Dahlson provides one-stop Custom Design Service (CDS) and Sensor Solution Providing (SSP), covering narrow wavelength LED sorting, filtered photodetectors, ultrasonic infusion-pump air-bubble detection, circuit design, PCB artwork, LabVIEW evaluation, failure analysis (SAT, high-scope, electrical parameter analysis), and reliability testing.

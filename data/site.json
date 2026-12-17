@@ -6,14 +6,16 @@
   "baseUrl": "https://dahlson-dev.github.io",
   "officialDomain": "https://www.dahlson.co.kr",
   "googleSiteVerification": "UlUopG5901V3uCWzWtWblSUX1jJAYwrilTX6OG22qaw",
-  "description": "Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.",
+  "description": "Dahlson is a South Korean semiconductor and sensor specialist supplying optical sensors, photo-microsensors, optical interrupters, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.",
   "keywords": [
     "Dahlson",
     "Optical Sensors",
     "Photo Micro Sensor",
     "Digital Photo-Microsensor",
     "Light Curtain",
-    "Interrupter Sensor",
+    "Optical Interrupter",
+    "Transmissive Interrupter",
+    "Reflective Interrupter",
     "Ultrasonic Air Bubble Sensor",
     "LED Package",
     "Photodetectors",
@@ -24,9 +26,7 @@
     "Sensor Modules",
     "Laser Header",
     "Semiconductor OEM Packaging",
-    "Omron EE-SX670 Replacement",
-    "Panasonic PM-K44 Replacement",
-    "Honeywell HOA890 Replacement"
+    "Optical Sensor Cross-Reference"
   ],
   "company": {
     "legalName": "Dahlson",

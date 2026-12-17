@@ -1,12 +1,12 @@
 # Dahlson (달슨)
 
-> Dahlson is a South Korean semiconductor and sensor company specializing in optical sensors, photo-microsensors (Omron, Panasonic, and Honeywell drop-in replacements), LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
+> Dahlson is a South Korean semiconductor and sensor specialist supplying optical sensors, photo-microsensors, optical interrupters, LEDs, photodetectors, ultrasonic air-bubble sensors, laser headers, custom sensor modules, and OEM semiconductor packaging.
 
 ## Core Pages
 - [Home](https://dahlson-dev.github.io/): Company overview, main product lines, cross-reference preview, and FAQ.
 - [About Us](https://dahlson-dev.github.io/about.html): Capabilities, mission, target industries (Medical, Industrial, OA, Automotive, Consumer).
 - [Products Catalog](https://dahlson-dev.github.io/product.html): Full opto-electronic, ultrasonic, and semiconductor product index.
-- [Part Cross-Reference Guide](https://dahlson-dev.github.io/products/cross-reference.html): Drop-in replacements for Omron EE-SX, Panasonic PM, and Honeywell HOA optical sensors.
+- [Technical Cross-Reference Guide](https://dahlson-dev.github.io/products/cross-reference.html): Preliminary technical reference mapping Dahlson optical sensors to common industry sensor part numbers (for comparison only; verify datasheets prior to design-in).
 - [Business Services](https://dahlson-dev.github.io/business.html): Custom Design Service (CDS), Sensor Solution Providing (SSP), OEM Packaging, Distribution & Representatives.
 - [Contact Us](https://dahlson-dev.github.io/contact.html): Engineering sales contact, Jeonju headquarters address, phone, and email.
 
