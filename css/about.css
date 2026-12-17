@@ -1,0 +1,11 @@
+/*********** contact **********/
+main .dark { width:100%; background:#0f1923; height:auto; display:block; overflow:hidden; overflow-x:hidden; }
+main .dark > .container { margin-top:30px; margin-bottom:30px; clear:both;  }
+main .dark h2 { text-align:left; color:#fff; font-size:24px; font-weight:bold; }
+main .old p.sub { position:relative; padding-left:10px; margin:5px 0px; color:#565656; font-size:13px; }
+main .old .dark p.title { color:#fff; font-weight:bold; font-size:20px; }
+main .dark p.sub { color:#fff; }
+main .even p.sub:before, main .old p.sub:before  { content:'-'; position:absolute; top:0px; left:0px; }
+main .dark p.sub { content:''; background:url('../img/icon/subIconw.png') 0px 0px no-repeat; background-size:16px 16px; }
+main .old .container .row .col h2, main .dark .container .row .col h2 { text-align:left; }
+@media only screen and (max-width:600px) { main .old .container .row .col h2, main .dark .row .col h2 { text-align:center; } }

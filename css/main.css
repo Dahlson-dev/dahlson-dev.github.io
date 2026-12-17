@@ -1,0 +1,34 @@
+/*********** main **********/
+
+.sliderBox { width:100%;  max-width:1140px; margin:0 auto; height:240px; }
+.slider { max-height:200px; }
+.slider ul.slides { max-height:200px; }
+.slider ul li { max-height:200px; }
+.slider ul li > img{ width:100%; height:100%; display:block; }
+
+.slider .indicators { z-index:500; bottom:-32px; }
+.slider .indicators .indicator-item { width:10px; height:10px; background:#e9e9e9; opacity:0.8; margin:0 8px; }
+.slider .indicators .indicator-item.active { width:10px; height:10px; background:#7e308e; }
+
+@media only screen and (min-width:601px) and (max-width:992px) { .owl-pagination { width:96%; } }
+@media only screen and (max-width:600px) {
+.owl-theme .itemTxt h2{ font-size:24px; }
+.owl-theme .owl-controls { top:inherit; bottom:0px; }
+.owl-pagination { width:96%; text-align:center; } 
+.owl-theme .itemBox { top:0px; }
+.owl-theme .owl-controls .owl-page.active span { width:30px; }
+}
+.oneBanner { background:url('../img/background.jpg') 0px 0px no-repeat; background-size:100% 100%; }
+.twoBanner { background:url('../img/background2.jpg') 0px 0px no-repeat; background-size:100% 100%; }
+
+
+.mainBox .container h2 { border-bottom:1px solid #7e308e; text-align:left; padding-top:10px; padding-bottom:5px; font-size:18px; padding-left:10px; }
+.mainBox .col { margin-bottom:50px; }
+
+.mainBox .imgBox { position:relative; background:#f6f6f8; height:180px; }
+.mainBox a:hover ~ .mainBox .title { color:#7e308e }
+.mainBox .imgBox img{ width:100%; height:100%; max-width:300px; margin:0 auto; }
+.mainBox .title { padding:15px 0px; font-size:16px; text-align:left; font-weight:bold; }
+.mainBox .txtBox { text-align:left; color:#555555; font-size:13px; }
+.mainBox .title span a { color:#555555; font-size:12px; padding:4px 10px; border:1px solid #e9e9e9; }
+.mainBox .title span a:hover { color:#7e308e; }

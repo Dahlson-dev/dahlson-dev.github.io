@@ -1,0 +1,23 @@
+/*********** contact **********/
+
+main .old p, main .even p { text-align:center;}
+.center { text-align:center; }
+.contIcon { display:table-cell; vertical-align:middle; font-size:36px; color:#7e308e; text-align:left; }
+.row .col.contBox { min-height:72px; display:table; }
+.contBox > p { display:table-cell; vertical-align:middle; text-align:left; }
+.parallax-container { height:300px; background:rgba(15,25,35,0.3); }
+@media screen and (max-width:992px) { .parallax-container { height:200px; }  main .contBox > p { text-align:center; } }
+.contact-form { background:transparent; padding:15px 15px;  }
+.contact-form input, .contact-form textarea { border:1px solid #c5c5c5; background-color:#fff; }
+.contact-form input {  height:auto; line-height:normal; padding:.8em 3%; width:94%;  }
+.contact-form input.full { padding:.8em 1.5%; width:97%; }
+.contact-form textarea { height:200px; resize:none; padding:3% 1.5%; width:100%; }
+.contact-form input[type=text]:focus:not([readonly]), .contact-form textarea.materialize-textarea:focus:not([readonly]) { border-bottom:1px solid #c5c5c5; box-shadow:none; }
+@media only screen and (max-width:992px) { .contact-form input.full { padding:.8em 3%; width:94%; } .contact-form textarea { padding: .8em 3%; }}
+
+
+.submitBox { border-left:1px solid #e9e9e9; }
+@media screen and (max-width:992px) { .submitBox { border-left:0; border-top:1px solid #e9e9e9; } .contact-form { padding-top:40px; } }
+main .old p.leftTxt, main .even p.leftTxt { text-align:left; color:#454545; }
+.contact-form button.btn { background-color:#7e308e; }
+.contact-form button.btn:hover { background-color:#9538a9; }
